@@ -1,0 +1,985 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Test.Rp1 spec",
+    "version": "2021-10-31",
+    "x-typespec-generated": [
+      {
+        "emitter": "@azure-tools/typespec-autorest"
+      }
+    ]
+  },
+  "schemes": [
+    "https"
+  ],
+  "host": "management.azure.com",
+  "produces": [
+    "application/json"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "azure_auth": [
+        "user_impersonation"
+      ]
+    }
+  ],
+  "securityDefinitions": {
+    "azure_auth": {
+      "type": "oauth2",
+      "description": "Azure Active Directory OAuth2 Flow.",
+      "flow": "implicit",
+      "authorizationUrl": "https://login.microsoftonline.com/common/oauth2/authorize",
+      "scopes": {
+        "user_impersonation": "impersonate your user account"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "TestType1Operations"
+    },
+    {
+      "name": "ReadOnlyTestTypeOperations"
+    },
+    {
+      "name": "DiscriminatedUnionTestTypeOperations"
+    },
+    {
+      "name": "WriteOnlyTestTypeOperations"
+    },
+    {
+      "name": "TenantScopeTypeOperations"
+    },
+    {
+      "name": "SubscriptionScopeTypeOperations"
+    }
+  ],
+  "paths": {
+    "/providers/Test.Rp1/tenantScopeType/{typeName}": {
+      "get": {
+        "operationId": "TenantScopeTypeOperations_Get",
+        "tags": [
+          "TenantScopeTypeOperations"
+        ],
+        "description": "Get a TenantScopeType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/TenantScopeType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "TenantScopeTypeOperations_CreateOrUpdate",
+        "tags": [
+          "TenantScopeTypeOperations"
+        ],
+        "description": "Create a TenantScopeType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TenantScopeType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'TenantScopeType' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/TenantScopeType"
+            }
+          },
+          "201": {
+            "description": "Resource 'TenantScopeType' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/TenantScopeType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/providers/Test.Rp1/subscriptionScopeType/{typeName}": {
+      "get": {
+        "operationId": "SubscriptionScopeTypeOperations_Get",
+        "tags": [
+          "SubscriptionScopeTypeOperations"
+        ],
+        "description": "Get a SubscriptionScopeType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/SubscriptionScopeType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "SubscriptionScopeTypeOperations_CreateOrUpdate",
+        "tags": [
+          "SubscriptionScopeTypeOperations"
+        ],
+        "description": "Create a SubscriptionScopeType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/SubscriptionScopeType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'SubscriptionScopeType' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SubscriptionScopeType"
+            }
+          },
+          "201": {
+            "description": "Resource 'SubscriptionScopeType' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/SubscriptionScopeType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Test.Rp1/discriminatedUnionTestType/{typeName}": {
+      "get": {
+        "operationId": "DiscriminatedUnionTestTypeOperations_Get",
+        "tags": [
+          "DiscriminatedUnionTestTypeOperations"
+        ],
+        "description": "Get a DiscriminatedUnionTestType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/DiscriminatedUnionTestType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "DiscriminatedUnionTestTypeOperations_CreateOrUpdate",
+        "tags": [
+          "DiscriminatedUnionTestTypeOperations"
+        ],
+        "description": "Create a DiscriminatedUnionTestType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/DiscriminatedUnionTestType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'DiscriminatedUnionTestType' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/DiscriminatedUnionTestType"
+            }
+          },
+          "201": {
+            "description": "Resource 'DiscriminatedUnionTestType' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/DiscriminatedUnionTestType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Test.Rp1/readOnlyTestType/{typeName}": {
+      "get": {
+        "operationId": "ReadOnlyTestTypeOperations_Get",
+        "tags": [
+          "ReadOnlyTestTypeOperations"
+        ],
+        "description": "Get a ReadOnlyTestType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/ReadOnlyTestType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Test.Rp1/testType1/{typeName}": {
+      "get": {
+        "operationId": "TestType1Operations_Get",
+        "tags": [
+          "TestType1Operations"
+        ],
+        "description": "Get a TestType1",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "pattern": "^[a-z][a-z0-9]*$"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/TestType1"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "TestType1Operations_CreateOrUpdate",
+        "tags": [
+          "TestType1Operations"
+        ],
+        "description": "Create a TestType1",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "pattern": "^[a-z][a-z0-9]*$"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/TestType1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'TestType1' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/TestType1"
+            }
+          },
+          "201": {
+            "description": "Resource 'TestType1' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/TestType1"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Test.Rp1/testType1/{typeName}/listArrayOfFoos": {
+      "post": {
+        "operationId": "TestType1Operations_ListArrayOfFoos",
+        "tags": [
+          "TestType1Operations"
+        ],
+        "description": "A synchronous resource action.",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "pattern": "^[a-z][a-z0-9]*$"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The content of the action request",
+            "required": true,
+            "schema": {
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/FoosResponse"
+              }
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Test.Rp1/testType1/{typeName}/listFoos": {
+      "post": {
+        "operationId": "TestType1Operations_ListFoos",
+        "tags": [
+          "TestType1Operations"
+        ],
+        "description": "A synchronous resource action.",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "pattern": "^[a-z][a-z0-9]*$"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "The content of the action request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/FoosRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Azure operation completed successfully.",
+            "schema": {
+              "$ref": "#/definitions/FoosResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Test.Rp1/writeOnlyTestType/{typeName}": {
+      "put": {
+        "operationId": "WriteOnlyTestTypeOperations_CreateOrUpdate",
+        "tags": [
+          "WriteOnlyTestTypeOperations"
+        ],
+        "description": "Create a WriteOnlyTestType",
+        "parameters": [
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ApiVersionParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/SubscriptionIdParameter"
+          },
+          {
+            "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/parameters/ResourceGroupNameParameter"
+          },
+          {
+            "name": "typeName",
+            "in": "path",
+            "description": "The name of the resource",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "resource",
+            "in": "body",
+            "description": "Resource create parameters.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/WriteOnlyTestType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resource 'WriteOnlyTestType' update operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/WriteOnlyTestType"
+            }
+          },
+          "201": {
+            "description": "Resource 'WriteOnlyTestType' create operation succeeded",
+            "schema": {
+              "$ref": "#/definitions/WriteOnlyTestType"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ErrorResponse"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "DiscriminatedUnionTestType": {
+      "type": "object",
+      "description": "Concrete tracked resource types can be created by aliasing this type using a specific property type.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/DiscriminatedUnionTestTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "DiscriminatedUnionTestTypeProperties": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Discriminator property for DiscriminatedUnionTestTypeProperties."
+        },
+        "foo": {
+          "type": "string"
+        },
+        "bar": {
+          "type": "string"
+        }
+      },
+      "discriminator": "type",
+      "required": [
+        "type"
+      ]
+    },
+    "DiscriminatedUnionTestTypePropertiesBranchWithAllInlineProps": {
+      "type": "object",
+      "properties": {
+        "fizz": {
+          "type": "string"
+        },
+        "buzz": {
+          "type": "string"
+        },
+        "pop": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/DiscriminatedUnionTestTypeProperties"
+        }
+      ],
+      "x-ms-discriminator-value": "inline"
+    },
+    "DiscriminatedUnionTestTypePropertiesBranchWithInheritedProps": {
+      "type": "object",
+      "properties": {
+        "baz": {
+          "type": "string"
+        },
+        "quux": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/DiscriminatedUnionTestTypeProperties"
+        }
+      ],
+      "x-ms-discriminator-value": "inherited"
+    },
+    "DiscriminatedUnionTestTypePropertiesBranchWithOverride": {
+      "type": "object",
+      "properties": {
+        "fooOverride": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/definitions/DiscriminatedUnionTestTypeProperties"
+        }
+      ],
+      "x-ms-discriminator-value": "override"
+    },
+    "EncryptionProperties": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Indicates whether or not the encryption is enabled for container registry.",
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "x-ms-enum": {
+            "modelAsString": false
+          }
+        },
+        "keyVaultProperties": {
+          "$ref": "#/definitions/KeyVaultProperties",
+          "description": "Key vault properties."
+        }
+      }
+    },
+    "FoosRequest": {
+      "type": "object",
+      "properties": {
+        "someString": {
+          "type": "string"
+        },
+        "locationData": {
+          "$ref": "#/definitions/LocationData"
+        }
+      },
+      "required": [
+        "someString"
+      ]
+    },
+    "FoosResponse": {
+      "type": "object",
+      "properties": {
+        "someString": {
+          "type": "string"
+        }
+      }
+    },
+    "KeyVaultProperties": {
+      "type": "object",
+      "properties": {
+        "keyIdentifier": {
+          "type": "string",
+          "description": "Key vault uri to access the encryption key."
+        },
+        "identity": {
+          "type": "string",
+          "description": "The client ID of the identity which will be used to access key vault."
+        }
+      }
+    },
+    "LocationData": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "A canonical name for the geographic or physical location."
+        },
+        "city": {
+          "type": "string",
+          "description": "The city or locality where the resource is located."
+        },
+        "district": {
+          "type": "string",
+          "description": "The district, state, or province where the resource is located."
+        },
+        "countryOrRegion": {
+          "type": "string",
+          "description": "The country or region where the resource is located."
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "ReadOnlyTestType": {
+      "type": "object",
+      "description": "Concrete tracked resource types can be created by aliasing this type using a specific property type.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/ReadOnlyTestTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "ReadOnlyTestTypeProperties": {
+      "type": "object",
+      "properties": {
+        "plan": {
+          "type": "string"
+        }
+      }
+    },
+    "StringEnum": {
+      "type": "string",
+      "enum": [
+        "Foo",
+        "Bar"
+      ],
+      "x-ms-enum": {
+        "name": "StringEnum",
+        "modelAsString": true,
+        "values": [
+          {
+            "name": "Foo",
+            "value": "Foo"
+          },
+          {
+            "name": "Bar",
+            "value": "Bar"
+          }
+        ]
+      }
+    },
+    "SubscriptionScopeType": {
+      "type": "object",
+      "description": "Concrete proxy resource types can be created by aliasing this type using a specific property type.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/SubscriptionScopeTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "SubscriptionScopeTypeProperties": {
+      "type": "object"
+    },
+    "TenantScopeType": {
+      "type": "object",
+      "description": "Concrete proxy resource types can be created by aliasing this type using a specific property type.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/TenantScopeTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/ProxyResource"
+        }
+      ]
+    },
+    "TenantScopeTypeProperties": {
+      "type": "object"
+    },
+    "TestType1": {
+      "type": "object",
+      "description": "Concrete tracked resource types can be created by aliasing this type using a specific property type.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/TestType1Properties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "TestType1Properties": {
+      "type": "object",
+      "properties": {
+        "basicString": {
+          "type": "string"
+        },
+        "stringEnum": {
+          "$ref": "#/definitions/StringEnum"
+        },
+        "skuTier": {
+          "type": "string"
+        },
+        "encryptionProperties": {
+          "$ref": "#/definitions/EncryptionProperties"
+        },
+        "password": {
+          "type": "string",
+          "format": "password",
+          "x-ms-secret": true
+        },
+        "uuidProperty": {
+          "type": "string"
+        },
+        "locationData": {
+          "$ref": "#/definitions/LocationData",
+          "readOnly": true
+        },
+        "base64EncodedBytes": {
+          "type": "string",
+          "readOnly": true
+        },
+        "binaryBuffer": {
+          "type": "string",
+          "readOnly": true
+        },
+        "subnetId": {
+          "type": "string",
+          "readOnly": true
+        },
+        "percentageProperty": {
+          "type": "integer",
+          "format": "int32",
+          "readOnly": true
+        }
+      }
+    },
+    "WriteOnlyTestType": {
+      "type": "object",
+      "description": "Concrete tracked resource types can be created by aliasing this type using a specific property type.",
+      "properties": {
+        "properties": {
+          "$ref": "#/definitions/WriteOnlyTestTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "../../../../Users/timotheeguerin/dev/azsdk/bicep-tsp/test/common-types/resource-management/v3/types.json#/definitions/TrackedResource"
+        }
+      ]
+    },
+    "WriteOnlyTestTypeProperties": {
+      "type": "object",
+      "properties": {
+        "basicString": {
+          "type": "string"
+        },
+        "stringEnum": {
+          "$ref": "#/definitions/StringEnum"
+        },
+        "skuTier": {
+          "type": "string"
+        },
+        "encryptionProperties": {
+          "$ref": "#/definitions/EncryptionProperties"
+        },
+        "password": {
+          "type": "string",
+          "format": "password",
+          "x-ms-secret": true
+        },
+        "uuidProperty": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "parameters": {}
+}

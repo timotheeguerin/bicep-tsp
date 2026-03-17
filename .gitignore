@@ -10,3 +10,5 @@ test/generated/
 
 # Dependency directories
 node_modules/
+node_modules/test/integration/generated/_autorest_*
+test/common-types/

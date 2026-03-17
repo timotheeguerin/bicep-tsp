@@ -1,0 +1,3 @@
+[submodule "extern/bicep-types-az"]
+	path = extern/bicep-types-az
+	url = https://github.com/Azure/bicep-types-az.git

@@ -517,7 +517,6 @@ model FirewallPolicyLogAnalyticsResources {
   /**
    * List of workspaces for Firewall Policy Insights.
    */
-  @identifiers(#[])
   workspaces?: FirewallPolicyLogAnalyticsWorkspace[];
 
   /**
@@ -641,13 +640,11 @@ model FirewallPolicyIntrusionDetectionConfiguration {
   /**
    * List of rules for traffic to bypass.
    */
-  @identifiers(#[])
   bypassTrafficSettings?: FirewallPolicyIntrusionDetectionBypassTrafficSpecifications[];
 
   /**
    * IDPS Private IP address ranges are used to identify traffic direction (i.e. inbound, outbound, etc.). By default, only ranges defined by IANA RFC 1918 are considered private IP addresses. To modify default ranges, specify your Private IP address ranges with this property
    */
-  @identifiers(#[])
   privateRanges?: string[];
 }
 
@@ -843,7 +840,6 @@ model FirewallPolicyRuleCollectionGroupProperties {
   /**
    * Group of Firewall Policy rule collections.
    */
-  @identifiers(#[])
   ruleCollections?: FirewallPolicyRuleCollection[];
 
   /**
@@ -950,7 +946,6 @@ model QueryResults {
   /**
    * Array containing the results of the query
    */
-  @identifiers(#[])
   signatures?: SingleQueryResult[];
 }
 
@@ -1064,7 +1059,6 @@ model FirewallPolicyNatRuleCollection extends FirewallPolicyRuleCollection {
   /**
    * List of rules included in a rule collection.
    */
-  @identifiers(#[])
   rules?: FirewallPolicyRule[];
 
   /**
@@ -1116,7 +1110,6 @@ model FirewallPolicyFilterRuleCollection extends FirewallPolicyRuleCollection {
   /**
    * List of rules included in a rule collection.
    */
-  @identifiers(#[])
   rules?: FirewallPolicyRule[];
 
   /**
@@ -1142,43 +1135,36 @@ model ApplicationRule extends FirewallPolicyRule {
   /**
    * List of source IP addresses for this rule.
    */
-  @identifiers(#[])
   sourceAddresses?: string[];
 
   /**
    * List of destination IP addresses or Service Tags.
    */
-  @identifiers(#[])
   destinationAddresses?: string[];
 
   /**
    * Array of Application Protocols.
    */
-  @identifiers(#[])
   protocols?: FirewallPolicyRuleApplicationProtocol[];
 
   /**
    * List of FQDNs for this rule.
    */
-  @identifiers(#[])
   targetFqdns?: string[];
 
   /**
    * List of Urls for this rule condition.
    */
-  @identifiers(#[])
   targetUrls?: string[];
 
   /**
    * List of FQDN Tags for this rule.
    */
-  @identifiers(#[])
   fqdnTags?: string[];
 
   /**
    * List of source IpGroups for this rule.
    */
-  @identifiers(#[])
   sourceIpGroups?: string[];
 
   /**
@@ -1189,7 +1175,6 @@ model ApplicationRule extends FirewallPolicyRule {
   /**
    * List of destination azure web categories.
    */
-  @identifiers(#[])
   webCategories?: string[];
 
   /**

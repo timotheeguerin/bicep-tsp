@@ -15,12 +15,15 @@ importers:
         specifier: 0.6.49-g556bf5edad
         version: 0.6.49-g556bf5edad
     devDependencies:
+      '@azure-tools/typespec-autorest':
+        specifier: ^0.66.0
+        version: 0.66.0(fef35c208da69bf862356fe9e4991191)
       '@azure-tools/typespec-azure-core':
         specifier: ^0.66.0
-        version: 0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
+        version: 0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))))
       '@azure-tools/typespec-azure-resource-manager':
         specifier: ^0.66.0
-        version: 0.66.0(@azure-tools/typespec-azure-core@0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))))(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/openapi@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/versioning@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+        version: 0.66.0(2f2d61f9d01f59d1766b03fe9802e7f3)
       '@types/node':
         specifier: latest
         version: 25.5.0
@@ -35,16 +38,19 @@ importers:
         version: 1.10.0(@types/node@25.5.0)
       '@typespec/http':
         specifier: ^1.10.0
-        version: 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+        version: 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
       '@typespec/openapi':
         specifier: ^1.10.0
-        version: 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+        version: 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
       '@typespec/rest':
         specifier: ^0.80.0
-        version: 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+        version: 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
       '@typespec/versioning':
         specifier: ^0.80.0
         version: 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+      autorest:
+        specifier: ^3.8.0
+        version: 3.8.0
       eslint:
         specifier: ^9.15.0
         version: 9.39.4
@@ -62,6 +68,23 @@ importers:
         version: 4.1.0(@types/node@25.5.0)(vite@8.0.0(@types/node@25.5.0)(yaml@2.8.2))
 
 packages:
+
+  '@azure-tools/typespec-autorest@0.66.0':
+    resolution: {integrity: sha512-sznnlQ2Cyxny7bXSl+PzGu+qQf/rrSIvf2qR7G/bqWbK6MNykXwiDk9uR5q93Y8spA9vv4jk38Il4rSXqmAzLQ==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@azure-tools/typespec-azure-core': ^0.66.0
+      '@azure-tools/typespec-azure-resource-manager': ^0.66.0
+      '@azure-tools/typespec-client-generator-core': ^0.66.0
+      '@typespec/compiler': ^1.10.0
+      '@typespec/http': ^1.10.0
+      '@typespec/openapi': ^1.10.0
+      '@typespec/rest': ^0.80.0
+      '@typespec/versioning': ^0.80.0
+      '@typespec/xml': ^0.80.0
+    peerDependenciesMeta:
+      '@typespec/xml':
+        optional: true
 
   '@azure-tools/typespec-azure-core@0.66.0':
     resolution: {integrity: sha512-OBKxRN7AucK3snh+GtLKSDdcZTz08IgcSZlIO3c4KSlmcR5twT1NMyqf1+V8SAhyOdZimndb+ikzrkkgab+GpA==}
@@ -81,6 +104,21 @@ packages:
       '@typespec/openapi': ^1.10.0
       '@typespec/rest': ^0.80.0
       '@typespec/versioning': ^0.80.0
+
+  '@azure-tools/typespec-client-generator-core@0.66.2':
+    resolution: {integrity: sha512-Qr5fstJ0yQiTYNvp/EuY3+mUBue2ri9qNZkT6aC+CsfBt5yjfdjo++3SuEsDQtELyS8pBoDOT3weLiB0N+/fSw==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@azure-tools/typespec-azure-core': ^0.66.0
+      '@typespec/compiler': ^1.10.0
+      '@typespec/events': ^0.80.0
+      '@typespec/http': ^1.10.0
+      '@typespec/openapi': ^1.10.0
+      '@typespec/rest': ^0.80.0
+      '@typespec/sse': ^0.80.0
+      '@typespec/streams': ^0.80.0
+      '@typespec/versioning': ^0.80.0
+      '@typespec/xml': ^0.80.0
 
   '@babel/code-frame@7.29.0':
     resolution: {integrity: sha512-9NhCeYjq9+3uxgdtp20LSiJXJvN0FeCtNGpJxuMFZ1Kv3cWUNb6DOhJwUvcVCzKGR66cw4njwM6hrJLqgOwbcw==}
@@ -503,6 +541,12 @@ packages:
     engines: {node: '>=20.0.0'}
     hasBin: true
 
+  '@typespec/events@0.80.0':
+    resolution: {integrity: sha512-FrWEUwxhDNbE2YN4fyqV5Qrz9qFJbvPoiKrJM7dexkb7eyhepq3dbc5zZgAm/qFBQ+XxGQQVJ4swXxKT+338fw==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@typespec/compiler': ^1.10.0
+
   '@typespec/http@1.10.0':
     resolution: {integrity: sha512-/fj55fmUj4m/FmNdfH0V52menVrmS2r5Xj9d1H+pnjQbxvvaxS906RSRcoF8kbg3PvlibP/Py5u82TAk53AyqA==}
     engines: {node: '>=20.0.0'}
@@ -527,8 +571,29 @@ packages:
       '@typespec/compiler': ^1.10.0
       '@typespec/http': ^1.10.0
 
+  '@typespec/sse@0.80.0':
+    resolution: {integrity: sha512-/lxYgMaxgEcjBVhep9tf/VnFD2wnkZlkmjUHLeZL8Cuf+qip61Ren6Ml91YtNnnIFYsuuymDzRclrA073ZBR6Q==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@typespec/compiler': ^1.10.0
+      '@typespec/events': ^0.80.0
+      '@typespec/http': ^1.10.0
+      '@typespec/streams': ^0.80.0
+
+  '@typespec/streams@0.80.0':
+    resolution: {integrity: sha512-lNvzrvX/ZRIxRpxIBZu90XNsT+uWsMbLtxHd9edspHAiID3c9WKZbl2fnLcPqdR/60odqKve4yGzB9gF58GUDQ==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@typespec/compiler': ^1.10.0
+
   '@typespec/versioning@0.80.0':
     resolution: {integrity: sha512-WQCT0jN2lSRfwOy+Cd1KUYzenpKR5TdoX0uW6zQdvxQ9nQZIXoaSaReh9/ldhmSV4xv3p2dqF9oq1cdbVGfJTg==}
+    engines: {node: '>=20.0.0'}
+    peerDependencies:
+      '@typespec/compiler': ^1.10.0
+
+  '@typespec/xml@0.80.0':
+    resolution: {integrity: sha512-Qfy5eyCcOF3xYOU/dejhpmmeY75U1Q9C8XBE+GvSZ3lakRfKBIpT+X6Q07qmKSAbGYJZKYLWCIAy/dgCuu/OAA==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       '@typespec/compiler': ^1.10.0
@@ -596,6 +661,11 @@ packages:
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
     engines: {node: '>=12'}
+
+  autorest@3.8.0:
+    resolution: {integrity: sha512-FwpPuDGXuLLnBAR3SCGQcQHPCRoyYXPTMnJ80kN6HRsK+b1/pJ1DtOOzqL4XTCdtq37gth1AoFCerSOwSc3iGQ==}
+    engines: {node: '>=12.0.0'}
+    hasBin: true
 
   balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
@@ -1382,22 +1452,51 @@ packages:
 
 snapshots:
 
-  '@azure-tools/typespec-azure-core@0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))':
+  '@azure-tools/typespec-autorest@0.66.0(fef35c208da69bf862356fe9e4991191)':
     dependencies:
+      '@azure-tools/typespec-azure-core': 0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))))
+      '@azure-tools/typespec-azure-resource-manager': 0.66.0(2f2d61f9d01f59d1766b03fe9802e7f3)
+      '@azure-tools/typespec-client-generator-core': 0.66.2(2fab63e2f0bee2690c2cd4974fb9c296)
       '@typespec/compiler': 1.10.0(@types/node@25.5.0)
-      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
-      '@typespec/rest': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/openapi': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
+      '@typespec/rest': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
+      '@typespec/versioning': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+    optionalDependencies:
+      '@typespec/xml': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
 
-  '@azure-tools/typespec-azure-resource-manager@0.66.0(@azure-tools/typespec-azure-core@0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))))(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/openapi@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/versioning@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))':
+  '@azure-tools/typespec-azure-core@0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))))':
     dependencies:
-      '@azure-tools/typespec-azure-core': 0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
       '@typespec/compiler': 1.10.0(@types/node@25.5.0)
-      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
-      '@typespec/openapi': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
-      '@typespec/rest': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/rest': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
+
+  '@azure-tools/typespec-azure-resource-manager@0.66.0(2f2d61f9d01f59d1766b03fe9802e7f3)':
+    dependencies:
+      '@azure-tools/typespec-azure-core': 0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))))
+      '@typespec/compiler': 1.10.0(@types/node@25.5.0)
+      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/openapi': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
+      '@typespec/rest': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
       '@typespec/versioning': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
       change-case: 5.4.4
       pluralize: 8.0.0
+
+  '@azure-tools/typespec-client-generator-core@0.66.2(2fab63e2f0bee2690c2cd4974fb9c296)':
+    dependencies:
+      '@azure-tools/typespec-azure-core': 0.66.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))))
+      '@typespec/compiler': 1.10.0(@types/node@25.5.0)
+      '@typespec/events': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/openapi': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
+      '@typespec/rest': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))
+      '@typespec/sse': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/events@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/streams': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+      '@typespec/versioning': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+      '@typespec/xml': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+      change-case: 5.4.4
+      pluralize: 8.0.0
+      yaml: 2.8.2
 
   '@babel/code-frame@7.29.0':
     dependencies:
@@ -1814,21 +1913,42 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))':
+  '@typespec/events@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))':
     dependencies:
       '@typespec/compiler': 1.10.0(@types/node@25.5.0)
 
-  '@typespec/openapi@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))':
+  '@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))':
     dependencies:
       '@typespec/compiler': 1.10.0(@types/node@25.5.0)
-      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+    optionalDependencies:
+      '@typespec/streams': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
 
-  '@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))':
+  '@typespec/openapi@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))':
     dependencies:
       '@typespec/compiler': 1.10.0(@types/node@25.5.0)
-      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+
+  '@typespec/rest@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))':
+    dependencies:
+      '@typespec/compiler': 1.10.0(@types/node@25.5.0)
+      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+
+  '@typespec/sse@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/events@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))(@typespec/http@1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))':
+    dependencies:
+      '@typespec/compiler': 1.10.0(@types/node@25.5.0)
+      '@typespec/events': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+      '@typespec/http': 1.10.0(@typespec/compiler@1.10.0(@types/node@25.5.0))(@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0)))
+      '@typespec/streams': 0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))
+
+  '@typespec/streams@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))':
+    dependencies:
+      '@typespec/compiler': 1.10.0(@types/node@25.5.0)
 
   '@typespec/versioning@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))':
+    dependencies:
+      '@typespec/compiler': 1.10.0(@types/node@25.5.0)
+
+  '@typespec/xml@0.80.0(@typespec/compiler@1.10.0(@types/node@25.5.0))':
     dependencies:
       '@typespec/compiler': 1.10.0(@types/node@25.5.0)
 
@@ -1904,6 +2024,8 @@ snapshots:
   argparse@2.0.1: {}
 
   assertion-error@2.0.1: {}
+
+  autorest@3.8.0: {}
 
   balanced-match@1.0.2: {}
 
