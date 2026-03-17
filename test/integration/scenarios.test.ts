@@ -36,7 +36,7 @@ const GENERATED_DIR = path.resolve(PROJECT_ROOT, "test/integration/generated");
 const hasAutorestBicep = !!getAutorestBicepPluginDir();
 
 // Add any new spec names under ./specs to this list
-const specs = ["basic", "firewalls"];
+const specs = ["basic", "firewalls", "playwright", "standbypool"];
 
 function resolveSpecPath(spec: string): string {
   const dirPath = path.join(SPECS_DIR, spec);

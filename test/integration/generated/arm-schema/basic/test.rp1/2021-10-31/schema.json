@@ -18,19 +18,34 @@
           "type": "string"
         },
         "name": {
+          "description": "The name of the resource",
           "type": "string"
         },
         "properties": {
-          "$ref": "#/definitions/DiscriminatedUnionTestTypeProperties",
-          "description": "The resource-specific properties for this resource."
+          "description": "The resource-specific properties for this resource.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/DiscriminatedUnionTestTypeProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "tags": {
-          "additionalProperties": {
-            "type": "string"
-          },
           "description": "Resource tags.",
-          "properties": {},
-          "type": "object"
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "properties": {},
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -41,7 +56,6 @@
       },
       "required": [
         "name",
-        "location",
         "properties",
         "apiVersion",
         "type"
@@ -62,8 +76,11 @@
           "type": "string"
         },
         "name": {
+          "description": "The name of the resource",
           "oneOf": [
             {
+              "maxLength": 12,
+              "minLength": 1,
               "pattern": "^[a-z][a-z0-9]*$",
               "type": "string"
             },
@@ -73,16 +90,30 @@
           ]
         },
         "properties": {
-          "$ref": "#/definitions/TestType1Properties",
-          "description": "The resource-specific properties for this resource."
+          "description": "The resource-specific properties for this resource.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/TestType1Properties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "tags": {
-          "additionalProperties": {
-            "type": "string"
-          },
           "description": "Resource tags.",
-          "properties": {},
-          "type": "object"
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "properties": {},
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -93,7 +124,6 @@
       },
       "required": [
         "name",
-        "location",
         "properties",
         "apiVersion",
         "type"
@@ -114,19 +144,34 @@
           "type": "string"
         },
         "name": {
+          "description": "The name of the resource",
           "type": "string"
         },
         "properties": {
-          "$ref": "#/definitions/WriteOnlyTestTypeProperties",
-          "description": "The resource-specific properties for this resource."
+          "description": "The resource-specific properties for this resource.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/WriteOnlyTestTypeProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "tags": {
-          "additionalProperties": {
-            "type": "string"
-          },
           "description": "Resource tags.",
-          "properties": {},
-          "type": "object"
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "properties": {},
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -137,7 +182,6 @@
       },
       "required": [
         "name",
-        "location",
         "properties",
         "apiVersion",
         "type"
@@ -156,11 +200,19 @@
           "type": "string"
         },
         "name": {
+          "description": "The name of the resource",
           "type": "string"
         },
         "properties": {
-          "$ref": "#/definitions/SubscriptionScopeTypeProperties",
-          "description": "The resource-specific properties for this resource."
+          "description": "The resource-specific properties for this resource.",
+          "oneOf": [
+            {
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -189,11 +241,19 @@
           "type": "string"
         },
         "name": {
+          "description": "The name of the resource",
           "type": "string"
         },
         "properties": {
-          "$ref": "#/definitions/TenantScopeTypeProperties",
-          "description": "The resource-specific properties for this resource."
+          "description": "The resource-specific properties for this resource.",
+          "oneOf": [
+            {
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -216,13 +276,7 @@
       "oneOf": [
         {
           "properties": {
-            "bar": {
-              "type": "string"
-            },
             "baz": {
-              "type": "string"
-            },
-            "foo": {
               "type": "string"
             },
             "quux": {
@@ -236,23 +290,16 @@
             }
           },
           "required": [
-            "type",
             "type"
           ],
           "type": "object"
         },
         {
           "properties": {
-            "bar": {
-              "type": "string"
-            },
             "buzz": {
               "type": "string"
             },
             "fizz": {
-              "type": "string"
-            },
-            "foo": {
               "type": "string"
             },
             "pop": {
@@ -266,21 +313,21 @@
             }
           },
           "required": [
-            "type",
             "type"
           ],
           "type": "object"
         },
         {
           "properties": {
-            "bar": {
-              "type": "string"
-            },
-            "foo": {
-              "type": "string"
-            },
             "fooOverride": {
-              "type": "integer"
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "type": {
               "enum": [
@@ -290,7 +337,6 @@
             }
           },
           "required": [
-            "type",
             "type"
           ],
           "type": "object"
@@ -309,16 +355,30 @@
     "EncryptionProperties": {
       "properties": {
         "keyVaultProperties": {
-          "$ref": "#/definitions/KeyVaultProperties",
-          "description": "Key vault properties."
+          "description": "Key vault properties.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/KeyVaultProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "status": {
           "description": "Indicates whether or not the encryption is enabled for container registry.",
-          "enum": [
-            "enabled",
-            "disabled"
-          ],
-          "type": "string"
+          "oneOf": [
+            {
+              "enum": [
+                "enabled",
+                "disabled"
+              ],
+              "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -336,21 +396,20 @@
       },
       "type": "object"
     },
-    "SubscriptionScopeTypeProperties": {
-      "properties": {},
-      "type": "object"
-    },
-    "TenantScopeTypeProperties": {
-      "properties": {},
-      "type": "object"
-    },
     "TestType1Properties": {
       "properties": {
         "basicString": {
           "type": "string"
         },
         "encryptionProperties": {
-          "$ref": "#/definitions/EncryptionProperties"
+          "oneOf": [
+            {
+              "$ref": "#/definitions/EncryptionProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "password": {
           "type": "string"
@@ -361,19 +420,14 @@
         "stringEnum": {
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Foo"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Foo",
                 "Bar"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         },
@@ -389,7 +443,14 @@
           "type": "string"
         },
         "encryptionProperties": {
-          "$ref": "#/definitions/EncryptionProperties"
+          "oneOf": [
+            {
+              "$ref": "#/definitions/EncryptionProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "password": {
           "type": "string"
@@ -400,19 +461,14 @@
         "stringEnum": {
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Foo"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Foo",
                 "Bar"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         },

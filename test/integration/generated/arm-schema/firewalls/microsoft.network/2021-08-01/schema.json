@@ -14,19 +14,34 @@
           "type": "string"
         },
         "identity": {
-          "$ref": "#/definitions/ManagedServiceIdentity",
-          "description": "The identity of the firewall policy."
+          "description": "The identity of the firewall policy.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/ManagedServiceIdentity"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "location": {
           "description": "The geo-location where the resource lives",
           "type": "string"
         },
         "name": {
+          "description": "The name of the Firewall Policy.",
           "type": "string"
         },
         "properties": {
-          "$ref": "#/definitions/FirewallPolicyPropertiesFormat",
-          "description": "Properties of the firewall policy."
+          "description": "Properties of the firewall policy.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyPropertiesFormat"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "resources": {
           "items": {
@@ -42,12 +57,19 @@
           "type": "array"
         },
         "tags": {
-          "additionalProperties": {
-            "type": "string"
-          },
           "description": "Resource tags.",
-          "properties": {},
-          "type": "object"
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "properties": {},
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -74,11 +96,19 @@
           "type": "string"
         },
         "name": {
+          "description": "The name of the FirewallPolicyRuleCollectionGroup.",
           "type": "string"
         },
         "properties": {
-          "$ref": "#/definitions/FirewallPolicyRuleCollectionGroupProperties",
-          "description": "The properties of the firewall policy rule collection group."
+          "description": "The properties of the firewall policy rule collection group.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyRuleCollectionGroupProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -107,9 +137,7 @@
         "name": {
           "oneOf": [
             {
-              "enum": [
-                "default"
-              ],
+              "pattern": "^.*/default$",
               "type": "string"
             },
             {
@@ -118,8 +146,15 @@
           ]
         },
         "properties": {
-          "$ref": "#/definitions/SignaturesOverridesProperties",
-          "description": "Will contain the properties of the resource (the actual signature overrides)"
+          "description": "Will contain the properties of the resource (the actual signature overrides)",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/SignaturesOverridesProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
@@ -147,18 +182,39 @@
       "properties": {
         "enableProxy": {
           "description": "Enable DNS Proxy on Firewalls attached to the Firewall Policy.",
-          "type": "boolean"
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "requireProxyForNetworkRules": {
           "description": "FQDNs in Network Rules are supported when set to true.",
-          "type": "boolean"
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "servers": {
           "description": "List of Custom DNS Servers.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -168,15 +224,38 @@
       "properties": {
         "enableExplicitProxy": {
           "description": "When set to true, explicit proxy mode is enabled.",
-          "type": "boolean"
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "httpPort": {
           "description": "Port number for explicit proxy http protocol, cannot be greater than 64000.",
-          "type": "integer"
+          "oneOf": [
+            {
+              "maximum": 64000,
+              "type": "integer"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "httpsPort": {
           "description": "Port number for explicit proxy https protocol, cannot be greater than 64000.",
-          "type": "integer"
+          "oneOf": [
+            {
+              "maximum": 64000,
+              "type": "integer"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "pacFile": {
           "description": "SAS URL for PAC file.",
@@ -184,7 +263,15 @@
         },
         "pacFilePort": {
           "description": "Port number for firewall to serve PAC file.",
-          "type": "integer"
+          "oneOf": [
+            {
+              "maximum": 64000,
+              "type": "integer"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -210,19 +297,14 @@
           "description": "The type of action.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Allow"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Allow",
                 "Deny"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         }
@@ -234,15 +316,36 @@
       "properties": {
         "isEnabled": {
           "description": "A flag to indicate if the insights are enabled on the policy.",
-          "type": "boolean"
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "logAnalyticsResources": {
-          "$ref": "#/definitions/FirewallPolicyLogAnalyticsResources",
-          "description": "Workspaces needed to configure the Firewall Policy Insights."
+          "description": "Workspaces needed to configure the Firewall Policy Insights.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyLogAnalyticsResources"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "retentionDays": {
           "description": "Number of days the insights should be enabled on the policy.",
-          "type": "integer"
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -251,32 +354,29 @@
       "description": "Configuration for intrusion detection mode and rules.",
       "properties": {
         "configuration": {
-          "$ref": "#/definitions/FirewallPolicyIntrusionDetectionConfiguration",
-          "description": "Intrusion detection configuration properties."
+          "description": "Intrusion detection configuration properties.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyIntrusionDetectionConfiguration"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "mode": {
           "description": "Intrusion detection general state.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Off"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
-                "Alert"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Off",
+                "Alert",
                 "Deny"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         }
@@ -292,24 +392,45 @@
         },
         "destinationAddresses": {
           "description": "List of destination IP addresses or ranges for this rule.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "destinationIpGroups": {
           "description": "List of destination IpGroups for this rule.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "destinationPorts": {
           "description": "List of destination ports or ranges.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "name": {
           "description": "Name of the bypass traffic rule.",
@@ -319,47 +440,46 @@
           "description": "The rule bypass protocol.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "TCP"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
-                "UDP"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
-                "ICMP"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "TCP",
+                "UDP",
+                "ICMP",
                 "ANY"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         },
         "sourceAddresses": {
           "description": "List of source IP addresses or ranges for this rule.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "sourceIpGroups": {
           "description": "List of source IpGroups for this rule.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -369,24 +489,45 @@
       "properties": {
         "bypassTrafficSettings": {
           "description": "List of rules for traffic to bypass.",
-          "items": {
-            "$ref": "#/definitions/FirewallPolicyIntrusionDetectionBypassTrafficSpecifications"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/FirewallPolicyIntrusionDetectionBypassTrafficSpecifications"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "privateRanges": {
           "description": "IDPS Private IP address ranges are used to identify traffic direction (i.e. inbound, outbound, etc.). By default, only ranges defined by IANA RFC 1918 are considered private IP addresses. To modify default ranges, specify your Private IP address ranges with this property",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "signatureOverrides": {
           "description": "List of specific signatures states.",
-          "items": {
-            "$ref": "#/definitions/FirewallPolicyIntrusionDetectionSignatureSpecification"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/FirewallPolicyIntrusionDetectionSignatureSpecification"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -402,25 +543,15 @@
           "description": "The signature state.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Off"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
-                "Alert"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Off",
+                "Alert",
                 "Deny"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         }
@@ -431,15 +562,29 @@
       "description": "Log Analytics Resources for Firewall Policy Insights.",
       "properties": {
         "defaultWorkspaceId": {
-          "$ref": "#/definitions/SubResource",
-          "description": "The default workspace Id for Firewall Policy Insights."
+          "description": "The default workspace Id for Firewall Policy Insights.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/SubResource"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "workspaces": {
           "description": "List of workspaces for Firewall Policy Insights.",
-          "items": {
-            "$ref": "#/definitions/FirewallPolicyLogAnalyticsWorkspace"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/FirewallPolicyLogAnalyticsWorkspace"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -452,8 +597,15 @@
           "type": "string"
         },
         "workspaceId": {
-          "$ref": "#/definitions/SubResource",
-          "description": "The workspace Id for Firewall Policy Insights."
+          "description": "The workspace Id for Firewall Policy Insights.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/SubResource"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -465,13 +617,13 @@
           "description": "The type of action.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
                 "DNAT"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         }
@@ -482,70 +634,130 @@
       "description": "Firewall Policy definition.",
       "properties": {
         "basePolicy": {
-          "$ref": "#/definitions/SubResource",
-          "description": "The parent firewall policy from which rules are inherited."
+          "description": "The parent firewall policy from which rules are inherited.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/SubResource"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "dnsSettings": {
-          "$ref": "#/definitions/DnsSettings",
-          "description": "DNS Proxy Settings definition."
+          "description": "DNS Proxy Settings definition.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/DnsSettings"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "explicitProxySettings": {
-          "$ref": "#/definitions/ExplicitProxySettings",
-          "description": "Explicit Proxy Settings definition."
+          "description": "Explicit Proxy Settings definition.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/ExplicitProxySettings"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "insights": {
-          "$ref": "#/definitions/FirewallPolicyInsights",
-          "description": "Insights on Firewall Policy."
+          "description": "Insights on Firewall Policy.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyInsights"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "intrusionDetection": {
-          "$ref": "#/definitions/FirewallPolicyIntrusionDetection",
-          "description": "The configuration for Intrusion detection."
+          "description": "The configuration for Intrusion detection.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyIntrusionDetection"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "sku": {
-          "$ref": "#/definitions/FirewallPolicySku",
-          "description": "The Firewall Policy SKU."
+          "description": "The Firewall Policy SKU.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicySku"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "snat": {
-          "$ref": "#/definitions/FirewallPolicySnat",
-          "description": "The private IP addresses/IP ranges to which traffic will not be SNAT."
+          "description": "The private IP addresses/IP ranges to which traffic will not be SNAT.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicySnat"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "sql": {
-          "$ref": "#/definitions/FirewallPolicySQL",
-          "description": "SQL Settings definition."
+          "description": "SQL Settings definition.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicySQL"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "threatIntelMode": {
           "description": "The operation mode for Threat Intelligence.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Alert"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
-                "Deny"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Alert",
+                "Deny",
                 "Off"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         },
         "threatIntelWhitelist": {
-          "$ref": "#/definitions/FirewallPolicyThreatIntelWhitelist",
-          "description": "ThreatIntel Whitelist for Firewall Policy."
+          "description": "ThreatIntel Whitelist for Firewall Policy.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyThreatIntelWhitelist"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "transportSecurity": {
-          "$ref": "#/definitions/FirewallPolicyTransportSecurity",
-          "description": "TLS Configuration definition."
+          "description": "TLS Configuration definition.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyTransportSecurity"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -556,34 +768,47 @@
         {
           "description": "Rule of type application.",
           "properties": {
-            "description": {
-              "description": "Description of the rule.",
-              "type": "string"
-            },
             "destinationAddresses": {
               "description": "List of destination IP addresses or Service Tags.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "fqdnTags": {
               "description": "List of FQDN Tags for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
-            },
-            "name": {
-              "description": "Name of the rule.",
-              "type": "string"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "protocols": {
               "description": "Array of Application Protocols.",
-              "items": {
-                "$ref": "#/definitions/FirewallPolicyRuleApplicationProtocol"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "$ref": "#/definitions/FirewallPolicyRuleApplicationProtocol"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "ruleType": {
               "enum": [
@@ -593,46 +818,87 @@
             },
             "sourceAddresses": {
               "description": "List of source IP addresses for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "sourceIpGroups": {
               "description": "List of source IpGroups for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "targetFqdns": {
               "description": "List of FQDNs for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "targetUrls": {
               "description": "List of Urls for this rule condition.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "terminateTLS": {
               "description": "Terminate TLS connections for this rule.",
-              "type": "boolean"
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "webCategories": {
               "description": "List of destination azure web categories.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             }
           },
           "required": [
-            "ruleType",
             "ruleType"
           ],
           "type": "object"
@@ -640,62 +906,53 @@
         {
           "description": "Rule of type nat.",
           "properties": {
-            "description": {
-              "description": "Description of the rule.",
-              "type": "string"
-            },
             "destinationAddresses": {
               "description": "List of destination IP addresses or Service Tags.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "destinationPorts": {
               "description": "List of destination ports.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "ipProtocols": {
               "description": "Array of FirewallPolicyRuleNetworkProtocols.",
-              "items": {
-                "oneOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
+              "oneOf": [
+                {
+                  "items": {
                     "enum": [
-                      "TCP"
-                    ],
-                    "type": "string"
-                  },
-                  {
-                    "enum": [
-                      "UDP"
-                    ],
-                    "type": "string"
-                  },
-                  {
-                    "enum": [
-                      "Any"
-                    ],
-                    "type": "string"
-                  },
-                  {
-                    "enum": [
+                      "TCP",
+                      "UDP",
+                      "Any",
                       "ICMP"
                     ],
                     "type": "string"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            "name": {
-              "description": "Name of the rule.",
-              "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "ruleType": {
               "enum": [
@@ -705,17 +962,31 @@
             },
             "sourceAddresses": {
               "description": "List of source IP addresses for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "sourceIpGroups": {
               "description": "List of source IpGroups for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "translatedAddress": {
               "description": "The translated address for this NAT rule.",
@@ -731,7 +1002,6 @@
             }
           },
           "required": [
-            "ruleType",
             "ruleType"
           ],
           "type": "object"
@@ -739,76 +1009,81 @@
         {
           "description": "Rule of type network.",
           "properties": {
-            "description": {
-              "description": "Description of the rule.",
-              "type": "string"
-            },
             "destinationAddresses": {
               "description": "List of destination IP addresses or Service Tags.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "destinationFqdns": {
               "description": "List of destination FQDNs.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "destinationIpGroups": {
               "description": "List of destination IpGroups for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "destinationPorts": {
               "description": "List of destination ports.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "ipProtocols": {
               "description": "Array of FirewallPolicyRuleNetworkProtocols.",
-              "items": {
-                "oneOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
+              "oneOf": [
+                {
+                  "items": {
                     "enum": [
-                      "TCP"
-                    ],
-                    "type": "string"
-                  },
-                  {
-                    "enum": [
-                      "UDP"
-                    ],
-                    "type": "string"
-                  },
-                  {
-                    "enum": [
-                      "Any"
-                    ],
-                    "type": "string"
-                  },
-                  {
-                    "enum": [
+                      "TCP",
+                      "UDP",
+                      "Any",
                       "ICMP"
                     ],
                     "type": "string"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            "name": {
-              "description": "Name of the rule.",
-              "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "ruleType": {
               "enum": [
@@ -818,21 +1093,34 @@
             },
             "sourceAddresses": {
               "description": "List of source IP addresses for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "sourceIpGroups": {
               "description": "List of source IpGroups for this rule.",
-              "items": {
-                "type": "string"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             }
           },
           "required": [
-            "ruleType",
             "ruleType"
           ],
           "type": "object"
@@ -855,25 +1143,28 @@
       "properties": {
         "port": {
           "description": "Port number for the protocol, cannot be greater than 64000.",
-          "type": "integer"
+          "oneOf": [
+            {
+              "maximum": 64000,
+              "type": "integer"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "protocolType": {
           "description": "Protocol type.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Http"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Http",
                 "Https"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         }
@@ -884,54 +1175,18 @@
       "description": "Properties of the rule collection.",
       "oneOf": [
         {
-          "description": "Firewall Policy NAT Rule Collection.",
-          "properties": {
-            "action": {
-              "$ref": "#/definitions/FirewallPolicyNatRuleCollectionAction",
-              "description": "The action type of a Nat rule collection."
-            },
-            "name": {
-              "description": "The name of the rule collection.",
-              "type": "string"
-            },
-            "priority": {
-              "description": "Priority of the Firewall Policy Rule Collection resource.",
-              "type": "integer"
-            },
-            "ruleCollectionType": {
-              "enum": [
-                "FirewallPolicyNatRuleCollection"
-              ],
-              "type": "string"
-            },
-            "rules": {
-              "description": "List of rules included in a rule collection.",
-              "items": {
-                "$ref": "#/definitions/FirewallPolicyRule"
-              },
-              "type": "array"
-            }
-          },
-          "required": [
-            "ruleCollectionType",
-            "ruleCollectionType"
-          ],
-          "type": "object"
-        },
-        {
           "description": "Firewall Policy Filter Rule Collection.",
           "properties": {
             "action": {
-              "$ref": "#/definitions/FirewallPolicyFilterRuleCollectionAction",
-              "description": "The action type of a Filter rule collection."
-            },
-            "name": {
-              "description": "The name of the rule collection.",
-              "type": "string"
-            },
-            "priority": {
-              "description": "Priority of the Firewall Policy Rule Collection resource.",
-              "type": "integer"
+              "description": "The action type of a Filter rule collection.",
+              "oneOf": [
+                {
+                  "$ref": "#/definitions/FirewallPolicyFilterRuleCollectionAction"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             },
             "ruleCollectionType": {
               "enum": [
@@ -941,14 +1196,60 @@
             },
             "rules": {
               "description": "List of rules included in a rule collection.",
-              "items": {
-                "$ref": "#/definitions/FirewallPolicyRule"
-              },
-              "type": "array"
+              "oneOf": [
+                {
+                  "items": {
+                    "$ref": "#/definitions/FirewallPolicyRule"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
             }
           },
           "required": [
-            "ruleCollectionType",
+            "ruleCollectionType"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Firewall Policy NAT Rule Collection.",
+          "properties": {
+            "action": {
+              "description": "The action type of a Nat rule collection.",
+              "oneOf": [
+                {
+                  "$ref": "#/definitions/FirewallPolicyNatRuleCollectionAction"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
+            },
+            "ruleCollectionType": {
+              "enum": [
+                "FirewallPolicyNatRuleCollection"
+              ],
+              "type": "string"
+            },
+            "rules": {
+              "description": "List of rules included in a rule collection.",
+              "oneOf": [
+                {
+                  "items": {
+                    "$ref": "#/definitions/FirewallPolicyRule"
+                  },
+                  "type": "array"
+                },
+                {
+                  "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+                }
+              ]
+            }
+          },
+          "required": [
             "ruleCollectionType"
           ],
           "type": "object"
@@ -961,7 +1262,16 @@
         },
         "priority": {
           "description": "Priority of the Firewall Policy Rule Collection resource.",
-          "type": "integer"
+          "oneOf": [
+            {
+              "maximum": 65000,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -971,14 +1281,30 @@
       "properties": {
         "priority": {
           "description": "Priority of the Firewall Policy Rule Collection Group resource.",
-          "type": "integer"
+          "oneOf": [
+            {
+              "maximum": 65000,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "ruleCollections": {
           "description": "Group of Firewall Policy rule collections.",
-          "items": {
-            "$ref": "#/definitions/FirewallPolicyRuleCollection"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "$ref": "#/definitions/FirewallPolicyRuleCollection"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -988,7 +1314,14 @@
       "properties": {
         "allowSqlRedirect": {
           "description": "A flag to indicate if SQL Redirect traffic filtering is enabled. Turning on the flag requires no rule using port 11000-11999.",
-          "type": "boolean"
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -1000,25 +1333,15 @@
           "description": "Tier of Firewall Policy.",
           "oneOf": [
             {
-              "type": "string"
-            },
-            {
               "enum": [
-                "Standard"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
-                "Premium"
-              ],
-              "type": "string"
-            },
-            {
-              "enum": [
+                "Standard",
+                "Premium",
                 "Basic"
               ],
               "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
             }
           ]
         }
@@ -1030,10 +1353,17 @@
       "properties": {
         "privateRanges": {
           "description": "List of private IP addresses/IP address ranges to not be SNAT.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -1043,17 +1373,31 @@
       "properties": {
         "fqdns": {
           "description": "List of FQDNs for the ThreatIntel Whitelist.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "ipAddresses": {
           "description": "List of IP addresses for the ThreatIntel Whitelist.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+          "oneOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -1062,8 +1406,15 @@
       "description": "Configuration needed to perform TLS termination & initiation.",
       "properties": {
         "certificateAuthority": {
-          "$ref": "#/definitions/FirewallPolicyCertificateAuthority",
-          "description": "The CA used for intermediate CA generation."
+          "description": "The CA used for intermediate CA generation.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyCertificateAuthority"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -1073,21 +1424,35 @@
       "properties": {
         "type": {
           "description": "The type of identity used for the resource. The type 'SystemAssigned, UserAssigned' includes both an implicitly created identity and a set of user assigned identities. The type 'None' will remove any identities from the virtual machine.",
-          "enum": [
-            "SystemAssigned",
-            "UserAssigned",
-            "SystemAssigned, UserAssigned",
-            "None"
-          ],
-          "type": "string"
+          "oneOf": [
+            {
+              "enum": [
+                "SystemAssigned",
+                "UserAssigned",
+                "SystemAssigned, UserAssigned",
+                "None"
+              ],
+              "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "userAssignedIdentities": {
-          "additionalProperties": {
-            "$ref": "#/definitions/Components1Jq1T4ISchemasManagedserviceidentityPropertiesUserassignedidentitiesAdditionalproperties"
-          },
           "description": "The list of user identities associated with resource. The user identity dictionary key references will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'.",
-          "properties": {},
-          "type": "object"
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/definitions/Components1Jq1T4ISchemasManagedserviceidentityPropertiesUserassignedidentitiesAdditionalproperties"
+              },
+              "properties": {},
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -1096,12 +1461,19 @@
       "description": "Will contain the properties of the resource (the actual signature overrides)",
       "properties": {
         "signatures": {
-          "additionalProperties": {
-            "type": "string"
-          },
           "description": "Dictionary of <string>",
-          "properties": {},
-          "type": "object"
+          "oneOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "properties": {},
+              "type": "object"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         }
       },
       "type": "object"
@@ -1126,15 +1498,23 @@
           "type": "string"
         },
         "name": {
+          "description": "The name of the FirewallPolicyRuleCollectionGroup.",
           "type": "string"
         },
         "properties": {
-          "$ref": "#/definitions/FirewallPolicyRuleCollectionGroupProperties",
-          "description": "The properties of the firewall policy rule collection group."
+          "description": "The properties of the firewall policy rule collection group.",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/FirewallPolicyRuleCollectionGroupProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
-            "Microsoft.Network/firewallPolicies/ruleCollectionGroups"
+            "ruleCollectionGroups"
           ],
           "type": "string"
         }
@@ -1170,12 +1550,19 @@
           ]
         },
         "properties": {
-          "$ref": "#/definitions/SignaturesOverridesProperties",
-          "description": "Will contain the properties of the resource (the actual signature overrides)"
+          "description": "Will contain the properties of the resource (the actual signature overrides)",
+          "oneOf": [
+            {
+              "$ref": "#/definitions/SignaturesOverridesProperties"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
         },
         "type": {
           "enum": [
-            "Microsoft.Network/firewallPolicies/signatureOverrides"
+            "signatureOverrides"
           ],
           "type": "string"
         }

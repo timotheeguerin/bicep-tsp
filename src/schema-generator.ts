@@ -59,9 +59,24 @@ export function generateSchema(
 
   const namedDefinitions = new Map<Model, string>();
 
-  function getResourceNameSchema(nameInfo: ResourceNameInfo): JSONSchema4 {
+  function getResourceNameSchema(
+    nameInfo: ResourceNameInfo,
+    resource?: ResourceDefinition,
+    isChildDefinition = false,
+  ): JSONSchema4 {
     switch (nameInfo.kind) {
       case "literal":
+        // For singleton child resources with 2+ type segments (non-child def),
+        // use a pattern like "^.*/default$" instead of enum
+        if (resource && !isChildDefinition) {
+          const segments = resource.fullyQualifiedType.split("/");
+          if (segments.length >= 3) {
+            return addExpressionOneOf({
+              type: "string",
+              pattern: `^.*/${escapeRegExp(nameInfo.value)}$`,
+            });
+          }
+        }
         return addExpressionOneOf({ type: "string", enum: [nameInfo.value] });
       case "string":
         return { type: "string" };
@@ -73,11 +88,17 @@ export function generateSchema(
       case "pattern":
         return addExpressionOneOf({
           type: "string",
+          minLength: nameInfo.minLength,
+          maxLength: nameInfo.maxLength,
           pattern: nameInfo.pattern,
         });
       case "type":
-        return parseType(nameInfo.type) ?? { type: "string" };
+        return parseType(nameInfo.type, true) ?? { type: "string" };
     }
+  }
+
+  function escapeRegExp(s: string): string {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
   function addExpressionOneOf(schema: JSONSchema4): JSONSchema4 {
@@ -91,10 +112,18 @@ export function generateSchema(
     };
   }
 
-  function processResourceBody(resource: ResourceDefinition): JSONSchema4 | undefined {
+  function processResourceBody(resource: ResourceDefinition, isChildDefinition = false): JSONSchema4 | undefined {
     if (resource.readOnly) return undefined;
 
-    const name = getResourceNameSchema(resource.nameInfo);
+    const name = getResourceNameSchema(resource.nameInfo, resource, isChildDefinition);
+    // Use the @doc from the resource's name property if available
+    const nameProperty = resource.bodyModel.properties.get("name");
+    const nameDoc = nameProperty ? getDoc(program, nameProperty) : undefined;
+    // Only add description for parameterized names (not singleton/constant)
+    if (resource.nameInfo.kind !== "literal" && !resource.constantName) {
+      name.description = nameDoc || "The name of the resource";
+    }
+
     const schema: JSONSchema4 = {
       type: "object",
       properties: { name },
@@ -110,6 +139,15 @@ export function generateSchema(
       if (!schema.required.includes("properties")) {
         schema.required.push("properties");
       }
+    }
+
+    // ARM envelope properties (location, tags, systemData) are not required in
+    // ARM template schemas even when marked non-optional in TypeSpec.
+    const envelopeProps = new Set(["location", "tags", "systemData"]);
+    if (Array.isArray(schema.required)) {
+      schema.required = schema.required.filter(
+        (r: string) => !envelopeProps.has(r),
+      );
     }
 
     return schema;
@@ -134,7 +172,7 @@ export function generateSchema(
       const disc = getDiscriminator(program, model);
       if (disc && name === disc.propertyName) continue;
 
-      const propSchema = parseType(prop.type);
+      const propSchema = parsePropertyTypeSchema(prop, true);
       if (propSchema !== undefined) {
         const description = getDoc(program, prop);
         schema.properties![name] = { ...propSchema, description };
@@ -168,9 +206,20 @@ export function generateSchema(
     const [discUnion] = getDiscriminatedUnionFromInheritance(model, discriminator);
     if (!discUnion) return;
 
+    // Collect ancestors to exclude — the base model and its parents
+    const ancestorsToExclude = new Set<Model>();
+    let current: Model | undefined = model;
+    while (current) {
+      ancestorsToExclude.add(current);
+      current = current.baseModel;
+    }
+
     const oneOf: JSONSchema4[] = [];
-    for (const [key, variantModel] of discUnion.variants) {
-      const childSchema = parseObjectType(variantModel, new Set());
+    const sortedVariants = [...discUnion.variants.entries()].sort(([a], [b]) =>
+      a.localeCompare(b),
+    );
+    for (const [key, variantModel] of sortedVariants) {
+      const childSchema = parseObjectType(variantModel, ancestorsToExclude);
 
       if (childSchema.type !== "object") continue;
 
@@ -183,7 +232,9 @@ export function generateSchema(
       childSchema.required = Array.isArray(childSchema.required)
         ? childSchema.required
         : [];
-      childSchema.required.push(discriminatorName);
+      if (!childSchema.required.includes(discriminatorName)) {
+        childSchema.required.push(discriminatorName);
+      }
 
       oneOf.push(childSchema);
     }
@@ -196,6 +247,7 @@ export function generateSchema(
   function addResourceTypeAndApiVersion(
     resource: ResourceDefinition,
     schema: JSONSchema4,
+    isChildDefinition = false,
   ): JSONSchema4 {
     schema.description ??= resource.fullyQualifiedType;
     schema.properties ??= {};
@@ -206,9 +258,12 @@ export function generateSchema(
       enum: [definition.apiVersion],
     };
 
+    // Child definitions use just the last type segment
+    const typeSegments = resource.fullyQualifiedType.split("/");
+    const typeName = isChildDefinition ? typeSegments[typeSegments.length - 1] : resource.fullyQualifiedType;
     schema.properties["type"] = {
       type: "string",
-      enum: [resource.fullyQualifiedType],
+      enum: [typeName],
     };
 
     const required = new Set(schema.required as string[]);
@@ -221,14 +276,62 @@ export function generateSchema(
 
   function processResource(
     resource: ResourceDefinition,
+    isChildDefinition = false,
   ): { schema: JSONSchema4 } | undefined {
-    const schema = processResourceBody(resource);
+    const schema = processResourceBody(resource, isChildDefinition);
     if (!schema) return undefined;
 
-    return { schema: addResourceTypeAndApiVersion(resource, schema) };
+    return { schema: addResourceTypeAndApiVersion(resource, schema, isChildDefinition) };
   }
 
-  function parseType(type: Type): JSONSchema4 | undefined {
+  /** Parse a property type, applying property-level constraints (minValue, maxValue, etc.) */
+  function parsePropertyTypeSchema(prop: ModelProperty, supportsExpression: boolean): JSONSchema4 | undefined {
+    if (prop.type.kind === "Scalar") {
+      const baseName = getScalarBaseName(prop.type);
+      // Integer with property-level constraints
+      if (baseName === "int32" || baseName === "int64" || baseName === "safeint" || baseName === "integer") {
+        const min = getMinValue(program, prop) ?? getMinValue(program, prop.type);
+        const max = getMaxValue(program, prop) ?? getMaxValue(program, prop.type);
+        if (min !== undefined || max !== undefined) {
+          const schema: JSONSchema4 = { type: "integer" };
+          if (min !== undefined) schema.minimum = Number(min);
+          if (max !== undefined) schema.maximum = Number(max);
+          return supportsExpression ? addExpressionOneOf(schema) : schema;
+        }
+      }
+      // String with property-level constraints
+      if (baseName === "string" || baseName === "url" || baseName === "armId") {
+        const propMinLen = getMinLength(program, prop);
+        const propMaxLen = getMaxLength(program, prop);
+        const propPattern = getPattern(program, prop);
+        if (propMinLen !== undefined || propMaxLen !== undefined || propPattern) {
+          const schema: JSONSchema4 = { type: "string" };
+          const minLen = propMinLen ?? getMinLength(program, prop.type);
+          const maxLen = propMaxLen ?? getMaxLength(program, prop.type);
+          const pat = propPattern ?? getPattern(program, prop.type);
+          if (minLen !== undefined) schema.minLength = Number(minLen);
+          if (maxLen !== undefined) schema.maxLength = Number(maxLen);
+          if (pat) schema.pattern = pat;
+          return supportsExpression ? addExpressionOneOf(schema) : schema;
+        }
+      }
+    }
+    return parseType(prop.type, supportsExpression);
+  }
+
+  function parseType(type: Type, supportsExpression = false): JSONSchema4 | undefined {
+    const schema = parseTypeInternal(type);
+    if (!schema || !supportsExpression) return schema;
+
+    // Wrap in oneOf+expression for non-trivial types (matching autorest.bicep behavior).
+    // Plain strings without constraints don't get wrapped.
+    if (isEmpty(schema)) return schema;
+    if (schema.type === "string" && !schema.enum && !schema.pattern) return schema;
+
+    return addExpressionOneOf(schema);
+  }
+
+  function parseTypeInternal(type: Type): JSONSchema4 | undefined {
     switch (type.kind) {
       case "Model":
         return parseModelTypeSchema(type);
@@ -273,6 +376,11 @@ export function generateSchema(
     ancestorsToExclude?: Set<Model>,
   ): JSONSchema4 {
     const definitionName = model.name || "anonymous";
+
+    // Empty models (no properties, no base, no indexer) → type: "object"
+    if (!model.baseModel && model.properties.size === 0 && !model.indexer) {
+      return { type: "object" };
+    }
 
     // Return $ref if already cached (unless building discriminated subtype)
     if (!ancestorsToExclude && namedDefinitions.has(model)) {
@@ -329,7 +437,7 @@ export function generateSchema(
       const disc = getDiscriminator(program, model);
       if (disc && name === disc.propertyName) continue;
 
-      const propSchema = parseType(prop.type);
+      const propSchema = parsePropertyTypeSchema(prop, true);
       if (propSchema !== undefined) {
         const description = getDoc(program, prop);
         schema.properties![name] = { ...propSchema, description };
@@ -419,17 +527,22 @@ export function generateSchema(
   function parseUnionSchema(union: Union): JSONSchema4 {
     const schemas: JSONSchema4[] = [];
     for (const variant of union.variants.values()) {
-      const schema = parseType(variant.type);
+      const schema = parseTypeInternal(variant.type);
       if (schema) schemas.push(schema);
     }
 
     if (schemas.length === 0) return {};
     if (schemas.length === 1) return schemas[0];
 
-    // If all are string enums, merge them
-    if (schemas.every((s) => s.type === "string" && s.enum)) {
+    // If all are string types (some with enums, some without), merge into one enum.
+    // An open enum (with plain string variant) still lists known values.
+    const allString = schemas.every((s) => s.type === "string");
+    if (allString) {
       const allValues = schemas.flatMap((s) => s.enum ?? []);
-      return { type: "string", enum: allValues };
+      if (allValues.length > 0) {
+        return { type: "string", enum: allValues };
+      }
+      return { type: "string" };
     }
 
     return { oneOf: schemas };
@@ -462,6 +575,10 @@ export function generateSchema(
   );
 
   for (const resource of sortedResources) {
+    // Skip resources with no operations (e.g., routing-only parent resources)
+    if (resource.readableScopes === ScopeType.None && resource.writableScopes === ScopeType.None) {
+      continue;
+    }
     const result = processResource(resource);
     if (!result) continue;
 
@@ -503,11 +620,15 @@ export function generateSchema(
         };
         const items = parentSchema.properties!["resources"].items as JSONSchema4;
         const childDefName = `${definitionName}_childResource`;
-        schemaData.definitions[childDefName] = schema;
-        items.oneOf = [
-          ...(items.oneOf ?? []),
-          { $ref: `#/definitions/${childDefName}` },
-        ];
+        // Generate a separate schema for the child definition
+        const childResult = processResource(resource, true);
+        if (childResult) {
+          schemaData.definitions[childDefName] = childResult.schema;
+          items.oneOf = [
+            ...(items.oneOf ?? []),
+            { $ref: `#/definitions/${childDefName}` },
+          ];
+        }
       }
     }
   }

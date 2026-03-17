@@ -10,7 +10,7 @@
 * **name**: string (Required, DeployTimeConstant): The resource name
 * **properties**: [DiscriminatedUnionTestTypeProperties](#discriminateduniontesttypeproperties): The resource-specific properties for this resource.
 * **systemData**: [SystemData](#systemdata) (ReadOnly): Azure Resource Manager metadata containing createdBy and modifiedBy information.
-* **tags**: [Record](#record): Resource tags.
+* **tags**: [TrackedResourceTags](#trackedresourcetags): Resource tags.
 * **type**: 'Test.Rp1/discriminatedUnionTestType' (ReadOnly, DeployTimeConstant): The resource type
 
 ## Resource Test.Rp1/readOnlyTestType@2021-10-31
@@ -19,11 +19,11 @@
 ### Properties
 * **apiVersion**: '2021-10-31' (ReadOnly, DeployTimeConstant): The resource api version
 * **id**: string (ReadOnly, DeployTimeConstant): The resource id
-* **location**: string (Required): The geo-location where the resource lives
+* **location**: string (Required, ReadOnly): The geo-location where the resource lives
 * **name**: string (Required, DeployTimeConstant): The resource name
-* **properties**: [ReadOnlyTestTypeProperties](#readonlytesttypeproperties): The resource-specific properties for this resource.
+* **properties**: [ReadOnlyTestTypeProperties](#readonlytesttypeproperties) (ReadOnly): The resource-specific properties for this resource.
 * **systemData**: [SystemData](#systemdata) (ReadOnly): Azure Resource Manager metadata containing createdBy and modifiedBy information.
-* **tags**: [Record](#record): Resource tags.
+* **tags**: [TrackedResourceTags](#trackedresourcetags) (ReadOnly): Resource tags.
 * **type**: 'Test.Rp1/readOnlyTestType' (ReadOnly, DeployTimeConstant): The resource type
 
 ## Resource Test.Rp1/subscriptionScopeType@2021-10-31
@@ -33,7 +33,7 @@
 * **apiVersion**: '2021-10-31' (ReadOnly, DeployTimeConstant): The resource api version
 * **id**: string (ReadOnly, DeployTimeConstant): The resource id
 * **name**: string (Required, DeployTimeConstant): The resource name
-* **properties**: [SubscriptionScopeTypeProperties](#subscriptionscopetypeproperties): The resource-specific properties for this resource.
+* **properties**: any: The resource-specific properties for this resource.
 * **systemData**: [SystemData](#systemdata) (ReadOnly): Azure Resource Manager metadata containing createdBy and modifiedBy information.
 * **type**: 'Test.Rp1/subscriptionScopeType' (ReadOnly, DeployTimeConstant): The resource type
 
@@ -44,7 +44,7 @@
 * **apiVersion**: '2021-10-31' (ReadOnly, DeployTimeConstant): The resource api version
 * **id**: string (ReadOnly, DeployTimeConstant): The resource id
 * **name**: string (Required, DeployTimeConstant): The resource name
-* **properties**: [TenantScopeTypeProperties](#tenantscopetypeproperties): The resource-specific properties for this resource.
+* **properties**: any: The resource-specific properties for this resource.
 * **systemData**: [SystemData](#systemdata) (ReadOnly): Azure Resource Manager metadata containing createdBy and modifiedBy information.
 * **type**: 'Test.Rp1/tenantScopeType' (ReadOnly, DeployTimeConstant): The resource type
 
@@ -58,7 +58,7 @@
 * **name**: string {minLength: 1, maxLength: 12, pattern: "^[a-z][a-z0-9]*$"} (Required, DeployTimeConstant): The resource name
 * **properties**: [TestType1Properties](#testtype1properties): The resource-specific properties for this resource.
 * **systemData**: [SystemData](#systemdata) (ReadOnly): Azure Resource Manager metadata containing createdBy and modifiedBy information.
-* **tags**: [Record](#record): Resource tags.
+* **tags**: [TrackedResourceTags](#trackedresourcetags): Resource tags.
 * **type**: 'Test.Rp1/testType1' (ReadOnly, DeployTimeConstant): The resource type
 
 ## Resource Test.Rp1/writeOnlyTestType@2021-10-31
@@ -71,13 +71,13 @@
 * **name**: string (Required, DeployTimeConstant): The resource name
 * **properties**: [WriteOnlyTestTypeProperties](#writeonlytesttypeproperties): The resource-specific properties for this resource.
 * **systemData**: [SystemData](#systemdata) (ReadOnly): Azure Resource Manager metadata containing createdBy and modifiedBy information.
-* **tags**: [Record](#record): Resource tags.
+* **tags**: [TrackedResourceTags](#trackedresourcetags): Resource tags.
 * **type**: 'Test.Rp1/writeOnlyTestType' (ReadOnly, DeployTimeConstant): The resource type
 
 ## Function listArrayOfFoos (Test.Rp1/testType1@2021-10-31)
 * **Resource**: Test.Rp1/testType1
 * **ApiVersion**: 2021-10-31
-* **Input**: [anonymous](#anonymous)
+* **Input**: any
 * **Output**: [FoosResponse](#foosresponse)[]
 
 ## Function listFoos (Test.Rp1/testType1@2021-10-31)
@@ -85,9 +85,6 @@
 * **ApiVersion**: 2021-10-31
 * **Input**: [FoosRequest](#foosrequest)
 * **Output**: [FoosResponse](#foosresponse)
-
-## anonymous
-### Properties
 
 ## DiscriminatedUnionTestTypeProperties
 * **Discriminator**: type
@@ -151,29 +148,6 @@
 ### Properties
 * **plan**: string
 
-## Record
-### Properties
-### Additional Properties
-* **Additional Properties Type**: string
-
-## Record
-### Properties
-### Additional Properties
-* **Additional Properties Type**: string
-
-## Record
-### Properties
-### Additional Properties
-* **Additional Properties Type**: string
-
-## Record
-### Properties
-### Additional Properties
-* **Additional Properties Type**: string
-
-## SubscriptionScopeTypeProperties
-### Properties
-
 ## SystemData
 ### Properties
 * **createdAt**: string: The timestamp of resource creation (UTC).
@@ -183,9 +157,6 @@
 * **lastModifiedBy**: string: The identity that last modified the resource.
 * **lastModifiedByType**: 'Application' | 'Key' | 'ManagedIdentity' | 'User' | string: The type of identity that last modified the resource.
 
-## TenantScopeTypeProperties
-### Properties
-
 ## TestType1Properties
 ### Properties
 * **base64EncodedBytes**: string (ReadOnly)
@@ -193,18 +164,38 @@
 * **binaryBuffer**: string (ReadOnly)
 * **encryptionProperties**: [EncryptionProperties](#encryptionproperties)
 * **locationData**: [LocationData](#locationdata) (ReadOnly)
-* **password**: string
+* **password**: string {sensitive}
 * **percentageProperty**: int (ReadOnly)
 * **skuTier**: string
 * **stringEnum**: 'Bar' | 'Foo' | string
 * **subnetId**: string (ReadOnly)
 * **uuidProperty**: string
 
+## TrackedResourceTags
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
+
+## TrackedResourceTags
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
+
+## TrackedResourceTags
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
+
+## TrackedResourceTags
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
+
 ## WriteOnlyTestTypeProperties
 ### Properties
 * **basicString**: string
 * **encryptionProperties**: [EncryptionProperties](#encryptionproperties)
-* **password**: string
+* **password**: string {sensitive}
 * **skuTier**: string
 * **stringEnum**: 'Bar' | 'Foo' | string
 * **uuidProperty**: string

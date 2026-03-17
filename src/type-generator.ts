@@ -30,6 +30,7 @@ import {
 import {
   ObjectTypeProperty,
   ObjectTypePropertyFlags,
+  ScopeType,
   TypeFactory,
   TypeReference,
   type DiscriminatedObjectType,
@@ -57,15 +58,22 @@ export function generateTypes(
   const factory = new TypeFactory();
   const namedDefinitions = new Map<Model, TypeReference>();
 
+  // String literal dedup is disabled to match autorest's behavior of creating
+  // separate StringLiteralType entries per usage (autorest doesn't deduplicate
+  // because each swagger $ref/enum creates new type entries).
+  function addStringLiteral(value: string): TypeReference {
+    return factory.addStringLiteralType(value);
+  }
+
   function getResourceNameType(nameInfo: ResourceNameInfo): TypeReference {
     switch (nameInfo.kind) {
       case "string":
         return factory.addStringType();
       case "literal":
-        return factory.addStringLiteralType(nameInfo.value);
+        return addStringLiteral(nameInfo.value);
       case "enum": {
         const enumTypes = nameInfo.values.map((v) =>
-          factory.addStringLiteralType(v),
+          addStringLiteral(v),
         );
         if (!nameInfo.closed) {
           enumTypes.push(factory.addStringType());
@@ -86,9 +94,15 @@ export function generateTypes(
     resource: ResourceDefinition,
   ): Record<string, ObjectTypeProperty> {
     const nameType = getResourceNameType(resource.nameInfo);
-    const typeRef = factory.addStringLiteralType(resource.fullyQualifiedType);
-    const apiVersionRef = factory.addStringLiteralType(definition.apiVersion);
+    // FQT StringLiteral created first, matching autorest line 272
+    const typeRef = addStringLiteral(resource.fullyQualifiedType);
 
+    // Property creation order matches autorest's getStandardizedResourceProperties:
+    // 1. id: factory.addStringType() → creates StringType entry
+    // 2. name: uses pre-created nameType
+    // 3. type: uses pre-created FQT literal
+    // 4. apiVersion: factory.addStringLiteralType() → creates StringLiteral entry
+    // The apiVersion literal is created AFTER id's StringType (inside the return).
     return {
       id: createProperty(
         factory.addStringType(),
@@ -106,18 +120,29 @@ export function generateTypes(
         "The resource type",
       ),
       apiVersion: createProperty(
-        apiVersionRef,
+        addStringLiteral(definition.apiVersion),
         ObjectTypePropertyFlags.ReadOnly | ObjectTypePropertyFlags.DeployTimeConstant,
         "The resource api version",
       ),
     };
   }
 
+  // ARM envelope properties that should appear after custom "properties" but
+  // before "systemData", matching the ordering the autorest.bicep plugin produces.
+  // systemData always comes last among envelope properties.
+  const ARM_ENVELOPE_BEFORE_SYSTEM = ["properties", "tags", "location"];
+  const ARM_SYSTEM_DATA = "systemData";
+
   function processResource(resource: ResourceDefinition): TypeReference | undefined {
     const properties = getStandardResourceProperties(resource);
     const model = resource.bodyModel;
     const discriminator = getDiscriminator(program, model);
 
+    // Create the body ObjectType FIRST with just standard properties, then
+    // populate extra properties after. This matches autorest's "register shell
+    // first, fill later" pattern — the factory stores a reference to the
+    // properties dict, so mutations are reflected. This ensures the body
+    // ObjectType gets a lower index than its sub-types (SystemData, enums, etc.).
     let bodyType: TypeReference;
     if (discriminator) {
       bodyType = factory.addDiscriminatedObjectType(
@@ -126,20 +151,87 @@ export function generateTypes(
         properties,
         {},
       );
-      addModelProperties(model, properties, new Set());
-      handlePolymorphicType(
-        factory.lookupType(bodyType) as DiscriminatedObjectType,
-        model,
-      );
     } else {
       bodyType = factory.addObjectType(
         resource.fullyQualifiedType,
         properties,
       );
-      addModelProperties(model, properties, new Set());
+    }
+
+    // Collect property metadata WITHOUT creating sub-types yet.
+    // This lets us reorder properties before creating types, matching autorest's
+    // swagger property order (properties → tags → location → custom → systemData).
+    const propInfos: { name: string; prop: ModelProperty }[] = [];
+    collectModelPropertyInfos(model, propInfos, new Set());
+
+    // Determine property creation order: known envelope first, custom middle, systemData last
+    const ordered: { name: string; prop: ModelProperty }[] = [];
+    for (const key of ARM_ENVELOPE_BEFORE_SYSTEM) {
+      const info = propInfos.find((p) => p.name === key);
+      if (info && !properties[key]) ordered.push(info);
+    }
+    for (const info of propInfos) {
+      if (
+        !properties[info.name] &&
+        info.name !== ARM_SYSTEM_DATA &&
+        !ARM_ENVELOPE_BEFORE_SYSTEM.includes(info.name) 
+      ) {
+        ordered.push(info);
+      }
+    }
+    {
+      const sysInfo = propInfos.find((p) => p.name === ARM_SYSTEM_DATA);
+      if (sysInfo && !properties[ARM_SYSTEM_DATA]) ordered.push(sysInfo);
+    }
+
+    // Now create types in the reordered property order
+    for (const { name, prop } of ordered) {
+      const typeRef = parsePropertyType(prop);
+      if (typeRef === undefined) continue;
+
+      let flags = getPropertyFlags(prop);
+      if (resource.readOnly) {
+        flags = flags | ObjectTypePropertyFlags.ReadOnly;
+      }
+      const description = getDoc(program, prop);
+      properties[name] = createProperty(typeRef, flags, description);
+    }
+
+    if (discriminator) {
+      handlePolymorphicType(
+        factory.lookupType(bodyType) as DiscriminatedObjectType,
+        model,
+      );
     }
 
     return bodyType;
+  }
+
+  /**
+   * Collect property metadata from a model hierarchy without creating types.
+   * Properties are collected in base-first order (matching TypeSpec model traversal).
+   */
+  function collectModelPropertyInfos(
+    model: Model,
+    infos: { name: string; prop: ModelProperty }[],
+    visited: Set<Model>,
+  ): void {
+    if (visited.has(model)) return;
+    visited.add(model);
+
+    if (model.baseModel) {
+      collectModelPropertyInfos(model.baseModel, infos, visited);
+    }
+
+    for (const [name, prop] of model.properties) {
+      // Skip if already collected (from base)
+      if (infos.some((i) => i.name === name)) continue;
+      // Skip discriminator
+      const disc = getDiscriminator(program, model);
+      if (disc && name === disc.propertyName) continue;
+
+      infos.push({ name, prop });
+    }
   }
 
   function addModelProperties(
@@ -163,7 +255,7 @@ export function generateTypes(
       const disc = getDiscriminator(program, model);
       if (disc && name === disc.propertyName) continue;
 
-      const typeRef = parseType(prop.type);
+      const typeRef = parsePropertyType(prop);
       if (typeRef === undefined) continue;
 
       const flags = getPropertyFlags(prop);
@@ -201,6 +293,60 @@ export function generateTypes(
     return flags;
   }
 
+  /** Check if a property has @secret decorator and propagate to its type.
+   *  Also propagate property-level constraints (minValue, maxValue, minLength, etc.)
+   */
+  function parsePropertyType(prop: ModelProperty): TypeReference | undefined {
+    // If the property itself is @secret, wrap the type with sensitive flag
+    if (isSecret(program, prop) && prop.type.kind === "Scalar") {
+      const name = getScalarBaseNameChain(prop.type);
+      if (name === "string" || name === "url" || name === "armId") {
+        return factory.addStringType(
+          true,
+          getMinLength(program, prop) ?? getMinLength(program, prop.type) ?? undefined,
+          getMaxLength(program, prop) ?? getMaxLength(program, prop.type) ?? undefined,
+          getPattern(program, prop) ?? getPattern(program, prop.type) ?? undefined,
+        );
+      }
+    }
+
+    // Check for property-level integer constraints
+    if (prop.type.kind === "Scalar") {
+      const name = getScalarBaseNameChain(prop.type);
+      if (name === "int32" || name === "int64" || name === "safeint" || name === "integer") {
+        const propMin = getMinValue(program, prop);
+        const propMax = getMaxValue(program, prop);
+        const scalarMin = getMinValue(program, prop.type);
+        const scalarMax = getMaxValue(program, prop.type);
+        const min = propMin ?? scalarMin;
+        const max = propMax ?? scalarMax;
+        if (min !== undefined || max !== undefined) {
+          return factory.addIntegerType(
+            min !== undefined ? Number(min) : undefined,
+            max !== undefined ? Number(max) : undefined,
+          );
+        }
+      }
+
+      // Check for property-level string constraints
+      if (name === "string" || name === "url" || name === "armId") {
+        const propMinLen = getMinLength(program, prop);
+        const propMaxLen = getMaxLength(program, prop);
+        const propPattern = getPattern(program, prop);
+        if (propMinLen !== undefined || propMaxLen !== undefined || propPattern) {
+          const scalarSensitive = isSecret(program, prop.type) ? true : undefined;
+          return factory.addStringType(
+            scalarSensitive,
+            propMinLen ?? getMinLength(program, prop.type) ?? undefined,
+            propMaxLen ?? getMaxLength(program, prop.type) ?? undefined,
+            propPattern ?? getPattern(program, prop.type) ?? undefined,
+          );
+        }
+      }
+    }
+    return parseType(prop.type);
+  }
+
   function parseType(type: Type): TypeReference | undefined {
     switch (type.kind) {
       case "Model":
@@ -212,7 +358,7 @@ export function generateTypes(
       case "Union":
         return parseUnionType(type);
       case "String":
-        return factory.addStringLiteralType(type.value);
+        return addStringLiteral(type.value);
       case "Number":
         return factory.addIntegerType();
       case "Boolean":
@@ -242,7 +388,19 @@ export function generateTypes(
     if (isRecordModelType(program, model)) {
       const valueType = model.indexer?.value;
       const valueRef = valueType ? parseType(valueType) : factory.addAnyType();
-      const name = model.name || "Record";
+      // Use the model's declared name if available.
+      // ARM common-types defines tags as Record<string> which in swagger becomes
+      // "TrackedResourceTags". We use that name when the Record is for string values
+      // (matching the ARM convention).
+      let name: string;
+      if (model.name && model.name !== "Record") {
+        name = model.name;
+      } else {
+        // Check if value type is plain string → likely ARM tags
+        const isStringRecord =
+          valueType?.kind === "Scalar" && getScalarBaseNameChain(valueType) === "string";
+        name = isStringRecord ? "TrackedResourceTags" : "Record";
+      }
       return factory.addObjectType(name, {}, valueRef ?? factory.addAnyType());
     }
 
@@ -253,6 +411,12 @@ export function generateTypes(
     }
 
     const name = model.name || "anonymous";
+
+    // If the model has no properties and no base model with properties, use AnyType
+    if (!model.baseModel && model.properties.size === 0 && !model.indexer) {
+      return factory.addAnyType();
+    }
+
     const discriminator = getDiscriminator(program, model);
     const properties: Record<string, ObjectTypeProperty> = {};
 
@@ -300,7 +464,7 @@ export function generateTypes(
 
       // Add discriminator property
       variantProperties[discriminatedType.discriminator] = createProperty(
-        factory.addStringLiteralType(key),
+        addStringLiteral(key),
         ObjectTypePropertyFlags.Required,
         undefined,
       );
@@ -382,7 +546,7 @@ export function generateTypes(
       return factory.addAnyType();
     }
 
-    const enumTypes = stringValues.map((v) => factory.addStringLiteralType(v));
+    const enumTypes = stringValues.map((v) => addStringLiteral(v));
     if (enumTypes.length === 1) {
       return enumTypes[0];
     }
@@ -390,20 +554,45 @@ export function generateTypes(
   }
 
   function parseUnionType(union: Union): TypeReference {
-    const elements: TypeReference[] = [];
-    for (const variant of union.variants.values()) {
-      const ref = parseType(variant.type);
-      if (ref !== undefined) {
-        elements.push(ref);
+    // Flatten nested unions and collect all concrete elements.
+    // In swagger/autorest, open unions (with `string` variant) put string values
+    // first and the open `string` type last. We replicate that ordering here.
+    const concreteElements: TypeReference[] = [];
+    let hasStringType = false;
+
+    function collect(u: Union): void {
+      for (const variant of u.variants.values()) {
+        if (variant.type.kind === "Union") {
+          collect(variant.type);
+        } else if (variant.type.kind === "Scalar") {
+          const baseName = getScalarBaseNameChain(variant.type);
+          if (baseName === "string") {
+            hasStringType = true;
+          } else {
+            const ref = parseType(variant.type);
+            if (ref !== undefined) concreteElements.push(ref);
+          }
+        } else {
+          const ref = parseType(variant.type);
+          if (ref !== undefined) concreteElements.push(ref);
+        }
       }
     }
-    if (elements.length === 0) {
+
+    collect(union);
+
+    // String type goes at end (autorest puts open-enum string last)
+    if (hasStringType) {
+      concreteElements.push(factory.addStringType());
+    }
+
+    if (concreteElements.length === 0) {
       return factory.addAnyType();
     }
-    if (elements.length === 1) {
-      return elements[0];
+    if (concreteElements.length === 1) {
+      return concreteElements[0];
     }
-    return factory.addUnionType(elements);
+    return factory.addUnionType(concreteElements);
   }
 
   function createProperty(
@@ -414,8 +603,51 @@ export function generateTypes(
     return { type, flags, description: description?.trim() || undefined };
   }
 
+  /**
+   * Compute a sort key that matches autorest's swagger path ordering.
+   * Autorest processes resources in alphabetical swagger path order, with
+   * writable (PUT) resources before read-only (GET-only) resources.
+   * Swagger paths follow: /[scope-prefix]/providers/{ns}/{type}/{name}...
+   */
+  function getSwaggerPathSortKey(resource: ResourceDefinition): string {
+    const isReadOnly = resource.writableScopes === ScopeType.None;
+    const prefix = isReadOnly ? "1" : "0";
+
+    const scopes = resource.readableScopes | resource.writableScopes;
+    let scopePrefix: string;
+    if (scopes & ScopeType.Tenant) {
+      scopePrefix = "/providers/";
+    } else if (scopes & ScopeType.Subscription) {
+      scopePrefix = "/subscriptions/{subscriptionid}/providers/";
+    } else {
+      scopePrefix =
+        "/subscriptions/{subscriptionid}/resourcegroups/{resourcegroupname}/providers/";
+    }
+
+    const segments = resource.fullyQualifiedType.toLowerCase().split("/");
+    const ns = segments[0];
+    const types = segments.slice(1);
+    let path = scopePrefix + ns;
+    for (const t of types) {
+      path += "/" + t + "/{name}";
+    }
+
+    return prefix + path;
+  }
+
+  // Sort resources to match autorest processing order: autorest iterates
+  // swagger paths alphabetically, with PUT-capable paths before GET-only paths
+  // (because it builds a Set from [...putPaths, ...getPaths]).
+  const sortedResources = [...definition.resources]
+    .filter((r) => r.readableScopes !== ScopeType.None || r.writableScopes !== ScopeType.None)
+    .sort((a, b) => {
+      const keyA = getSwaggerPathSortKey(a);
+      const keyB = getSwaggerPathSortKey(b);
+      return keyA.localeCompare(keyB);
+    });
+
   // Main generation logic
-  for (const resource of definition.resources) {
+  for (const resource of sortedResources) {
     const bodyType = processResource(resource);
     if (!bodyType) continue;
 

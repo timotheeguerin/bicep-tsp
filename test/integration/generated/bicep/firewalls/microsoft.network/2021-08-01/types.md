@@ -12,7 +12,7 @@
 * **name**: string (Required, DeployTimeConstant): The resource name
 * **properties**: [FirewallPolicyPropertiesFormat](#firewallpolicypropertiesformat): Properties of the firewall policy.
 * **systemData**: [SystemData](#systemdata) (ReadOnly): Azure Resource Manager metadata containing createdBy and modifiedBy information.
-* **tags**: [Record](#record): Resource tags.
+* **tags**: [TrackedResourceTags](#trackedresourcetags): Resource tags.
 * **type**: 'Microsoft.Network/firewallPolicies' (ReadOnly, DeployTimeConstant): The resource type
 
 ## Resource Microsoft.Network/firewallPolicies/ruleCollectionGroups@2021-08-01
@@ -64,10 +64,10 @@
 ## ExplicitProxySettings
 ### Properties
 * **enableExplicitProxy**: bool: When set to true, explicit proxy mode is enabled.
-* **httpPort**: int: Port number for explicit proxy http protocol, cannot be greater than 64000.
-* **httpsPort**: int: Port number for explicit proxy https protocol, cannot be greater than 64000.
+* **httpPort**: int {maxValue: 64000}: Port number for explicit proxy http protocol, cannot be greater than 64000.
+* **httpsPort**: int {maxValue: 64000}: Port number for explicit proxy https protocol, cannot be greater than 64000.
 * **pacFile**: string: SAS URL for PAC file.
-* **pacFilePort**: int: Port number for firewall to serve PAC file.
+* **pacFilePort**: int {maxValue: 64000}: Port number for firewall to serve PAC file.
 
 ## FilterItems
 ### Properties
@@ -200,7 +200,7 @@
 
 ## FirewallPolicyRuleApplicationProtocol
 ### Properties
-* **port**: int: Port number for the protocol, cannot be greater than 64000.
+* **port**: int {maxValue: 64000}: Port number for the protocol, cannot be greater than 64000.
 * **protocolType**: 'Http' | 'Https' | string: Protocol type.
 
 ## FirewallPolicyRuleCollection
@@ -208,13 +208,13 @@
 
 ### Base Properties
 * **name**: string: The name of the rule collection.
-* **priority**: int: Priority of the Firewall Policy Rule Collection resource.
+* **priority**: int {minValue: 100, maxValue: 65000}: Priority of the Firewall Policy Rule Collection resource.
 
 ### FirewallPolicyFilterRuleCollection
 #### Properties
 * **action**: [FirewallPolicyFilterRuleCollectionAction](#firewallpolicyfilterrulecollectionaction): The action type of a Filter rule collection.
 * **name**: string: The name of the rule collection.
-* **priority**: int: Priority of the Firewall Policy Rule Collection resource.
+* **priority**: int {minValue: 100, maxValue: 65000}: Priority of the Firewall Policy Rule Collection resource.
 * **ruleCollectionType**: 'FirewallPolicyFilterRuleCollection' (Required)
 * **rules**: [FirewallPolicyRule](#firewallpolicyrule)[]: List of rules included in a rule collection.
 
@@ -222,14 +222,14 @@
 #### Properties
 * **action**: [FirewallPolicyNatRuleCollectionAction](#firewallpolicynatrulecollectionaction): The action type of a Nat rule collection.
 * **name**: string: The name of the rule collection.
-* **priority**: int: Priority of the Firewall Policy Rule Collection resource.
+* **priority**: int {minValue: 100, maxValue: 65000}: Priority of the Firewall Policy Rule Collection resource.
 * **ruleCollectionType**: 'FirewallPolicyNatRuleCollection' (Required)
 * **rules**: [FirewallPolicyRule](#firewallpolicyrule)[]: List of rules included in a rule collection.
 
 
 ## FirewallPolicyRuleCollectionGroupProperties
 ### Properties
-* **priority**: int: Priority of the Firewall Policy Rule Collection Group resource.
+* **priority**: int {minValue: 100, maxValue: 65000}: Priority of the Firewall Policy Rule Collection Group resource.
 * **provisioningState**: 'Deleting' | 'Failed' | 'Succeeded' | 'Updating' | string (ReadOnly): The provisioning state of the firewall policy rule collection group resource.
 * **ruleCollections**: [FirewallPolicyRuleCollection](#firewallpolicyrulecollection)[]: Group of Firewall Policy rule collections.
 
@@ -258,7 +258,7 @@
 ### Properties
 * **filters**: [FilterItems](#filteritems)[]: Contain all filters names and values
 * **orderBy**: [OrderBy](#orderby): Column to sort response by
-* **resultsPerPage**: int: The number of the results to return in each page
+* **resultsPerPage**: int {minValue: 1, maxValue: 1000}: The number of the results to return in each page
 * **search**: string: Search term in all columns
 * **skip**: int: The number of records matching the filter to skip
 
@@ -284,16 +284,6 @@
 ### Additional Properties
 * **Additional Properties Type**: [Components1Jq1T4ISchemasManagedserviceidentityPropertiesUserassignedidentitiesAdditionalproperties](#components1jq1t4ischemasmanagedserviceidentitypropertiesuserassignedidentitiesadditionalproperties)
 
-## Record
-### Properties
-### Additional Properties
-* **Additional Properties Type**: string
-
-## Record
-### Properties
-### Additional Properties
-* **Additional Properties Type**: string
-
 ## SignatureOverridesFilterValuesQuery
 ### Properties
 * **filterName**: string: Describes the name of the column which values will be returned
@@ -304,7 +294,7 @@
 
 ## SignaturesOverridesProperties
 ### Properties
-* **signatures**: [Record](#record): Dictionary of <string>
+* **signatures**: [TrackedResourceTags](#trackedresourcetags): Dictionary of <string>
 
 ## SingleQueryResult
 ### Properties
@@ -332,4 +322,14 @@
 * **lastModifiedAt**: string: The timestamp of resource last modification (UTC)
 * **lastModifiedBy**: string: The identity that last modified the resource.
 * **lastModifiedByType**: 'Application' | 'Key' | 'ManagedIdentity' | 'User' | string: The type of identity that last modified the resource.
+
+## TrackedResourceTags
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
+
+## TrackedResourceTags
+### Properties
+### Additional Properties
+* **Additional Properties Type**: string
 
