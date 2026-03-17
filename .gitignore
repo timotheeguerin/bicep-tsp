@@ -1,0 +1,12 @@
+# MacOS
+.DS_Store
+
+# Default TypeSpec output
+tsp-output/
+dist/
+
+# Test generated output (raw files for inspection)
+test/generated/
+
+# Dependency directories
+node_modules/
