@@ -92,7 +92,8 @@ function getApiVersionsForResource(program: Program, resource: ResolvedResource)
   }
 
   // Fallback: check the service-level versions
-  const resolutions = resolveVersions(program, model.namespace!);
+  if (!model.namespace) return [];
+  const resolutions = resolveVersions(program, model.namespace);
   if (resolutions.length > 0) {
     return resolutions
       .filter((r) => r.rootVersion)

@@ -498,8 +498,8 @@ export function generateTypes(
         let max = getMaxValue(program, scalar) ?? undefined;
         const minExcl = getMinValueExclusive(program, scalar);
         const maxExcl = getMaxValueExclusive(program, scalar);
-        if (minExcl !== undefined) min = (Number(minExcl) + 1);
-        if (maxExcl !== undefined) max = (Number(maxExcl) - 1);
+        if (minExcl !== undefined) min = Math.max(min ?? -Infinity, Number(minExcl) + 1);
+        if (maxExcl !== undefined) max = Math.min(max ?? Infinity, Number(maxExcl) - 1);
         return factory.addIntegerType(min, max);
       }
       case "float32":
