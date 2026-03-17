@@ -4,5 +4,5 @@ import { fileURLToPath } from "url";
 
 export const BicepTspTestLibrary: TypeSpecTestLibrary = createTestLibrary({
   name: "bicep-tsp",
-  packageRoot: resolvePath(fileURLToPath(import.meta.url), "../../../../"),
+  packageRoot: resolvePath(fileURLToPath(import.meta.url), "../../../"),
 });

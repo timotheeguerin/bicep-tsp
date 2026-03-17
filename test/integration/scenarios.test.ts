@@ -29,7 +29,7 @@ import {
   type ScenarioOutput,
 } from "./compile-scenario.js";
 
-const PROJECT_ROOT = path.resolve(__dirname, "../../..");
+const PROJECT_ROOT = path.resolve(import.meta.dirname, "../..");
 const SPECS_DIR = path.resolve(PROJECT_ROOT, "test/integration/specs");
 const GENERATED_DIR = path.resolve(PROJECT_ROOT, "test/integration/generated");
 
@@ -101,93 +101,87 @@ for (const spec of specs) {
       }
     });
 
-    it.skipIf(!hasAutorestBicep)(
-      "autorest bicep comparison",
-      async () => {
-        const stagingDir = path.resolve(
-          GENERATED_DIR,
-          "_autorest_staging",
-          spec,
-        );
-        const autorestBicepDir = path.resolve(
-          GENERATED_DIR,
-          "autorest-bicep",
-          spec,
-        );
-        const autorestSchemaDir = path.resolve(
-          GENERATED_DIR,
-          "autorest-arm-schema",
-          spec,
-        );
-        rmSync(stagingDir, { recursive: true, force: true });
-        rmSync(autorestBicepDir, { recursive: true, force: true });
-        rmSync(autorestSchemaDir, { recursive: true, force: true });
-        mkdirSync(autorestBicepDir, { recursive: true });
-        mkdirSync(autorestSchemaDir, { recursive: true });
+    it.skipIf(!hasAutorestBicep)("autorest bicep comparison", async () => {
+      const stagingDir = path.resolve(GENERATED_DIR, "_autorest_staging", spec);
+      const autorestBicepDir = path.resolve(
+        GENERATED_DIR,
+        "autorest-bicep",
+        spec,
+      );
+      const autorestSchemaDir = path.resolve(
+        GENERATED_DIR,
+        "autorest-arm-schema",
+        spec,
+      );
+      rmSync(stagingDir, { recursive: true, force: true });
+      rmSync(autorestBicepDir, { recursive: true, force: true });
+      rmSync(autorestSchemaDir, { recursive: true, force: true });
+      mkdirSync(autorestBicepDir, { recursive: true });
+      mkdirSync(autorestSchemaDir, { recursive: true });
 
-        const specPath = resolveSpecPath(spec);
-        const swaggerFiles = await emitOpenApiToDisk(specPath, stagingDir);
+      const specPath = resolveSpecPath(spec);
+      const swaggerFiles = await emitOpenApiToDisk(specPath, stagingDir);
 
-        // Run autorest for bicep types
-        const autorestBicepOutput = runAutorestBicep(
-          swaggerFiles,
-          autorestBicepDir,
-          false,
+      // Run autorest for bicep types
+      const autorestBicepOutput = runAutorestBicep(
+        swaggerFiles,
+        autorestBicepDir,
+        false,
+      );
+      expect(autorestBicepOutput).not.toBeNull();
+
+      // Run autorest for arm-schema
+      const autorestSchemaOutput = runAutorestBicep(
+        swaggerFiles,
+        autorestSchemaDir,
+        true,
+      );
+      expect(autorestSchemaOutput).not.toBeNull();
+
+      // Snapshot autorest output for side-by-side comparison with our baselines
+      for (const [filePath, content] of Object.entries(autorestBicepOutput!)) {
+        await expect(content).toMatchFileSnapshot(
+          path.resolve(GENERATED_DIR, "autorest-bicep", spec, filePath),
         );
-        expect(autorestBicepOutput).not.toBeNull();
-
-        // Run autorest for arm-schema
-        const autorestSchemaOutput = runAutorestBicep(
-          swaggerFiles,
-          autorestSchemaDir,
-          true,
+      }
+      for (const [filePath, content] of Object.entries(autorestSchemaOutput!)) {
+        await expect(content).toMatchFileSnapshot(
+          path.resolve(GENERATED_DIR, "autorest-arm-schema", spec, filePath),
         );
-        expect(autorestSchemaOutput).not.toBeNull();
+      }
 
-        // Snapshot autorest output for side-by-side comparison with our baselines
-        for (const [filePath, content] of Object.entries(
-          autorestBicepOutput!,
-        )) {
-          await expect(content).toMatchFileSnapshot(
-            path.resolve(GENERATED_DIR, "autorest-bicep", spec, filePath),
-          );
-        }
-        for (const [filePath, content] of Object.entries(
-          autorestSchemaOutput!,
-        )) {
-          await expect(content).toMatchFileSnapshot(
-            path.resolve(
-              GENERATED_DIR,
-              "autorest-arm-schema",
-              spec,
-              filePath,
-            ),
-          );
-        }
+      // Compare resource type names between our emitter and autorest
+      const ourTypesJson = Object.entries(output.typesFiles).find(([k]) =>
+        k.endsWith("types.json"),
+      );
+      const autorestTypesJson = Object.entries(autorestBicepOutput!).find(
+        ([k]) => k.endsWith("types.json"),
+      );
+      if (ourTypesJson && autorestTypesJson) {
+        const ourNames = JSON.parse(ourTypesJson[1])
+          .filter((t: any) => t.$type === "ResourceType")
+          .map((t: any) => t.name)
+          .sort();
+        const autorestNames = JSON.parse(autorestTypesJson[1])
+          .filter((t: any) => t.$type === "ResourceType")
+          .map((t: any) => t.name)
+          .sort();
+        expect(ourNames).toEqual(autorestNames);
+      }
 
-        // Compare resource type names between our emitter and autorest
-        const ourTypesJson = Object.entries(output.typesFiles).find(([k]) =>
-          k.endsWith("types.json"),
-        );
-        const autorestTypesJson = Object.entries(autorestBicepOutput!).find(
-          ([k]) => k.endsWith("types.json"),
-        );
-        if (ourTypesJson && autorestTypesJson) {
-          const ourNames = JSON.parse(ourTypesJson[1])
-            .filter((t: any) => t.$type === "ResourceType")
-            .map((t: any) => t.name)
-            .sort();
-          const autorestNames = JSON.parse(autorestTypesJson[1])
-            .filter((t: any) => t.$type === "ResourceType")
-            .map((t: any) => t.name)
-            .sort();
-          expect(ourNames).toEqual(autorestNames);
-        }
+      // Compare schema.json structure between our emitter and autorest
+      const ourSchemaJson = Object.entries(output.schemaFiles).find(([k]) =>
+        k.endsWith("schema.json"),
+      );
+      const autorestSchemaJson = Object.entries(autorestSchemaOutput!).find(
+        ([k]) => k.endsWith("schema.json"),
+      );
 
-        // Clean up staging
-        rmSync(stagingDir, { recursive: true, force: true });
-      },
-    );
+      expect(ourSchemaJson).toEqual(autorestSchemaJson);
+
+      // Clean up staging
+      rmSync(stagingDir, { recursive: true, force: true });
+    });
   });
 }
 

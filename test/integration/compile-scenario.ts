@@ -29,7 +29,7 @@ const VIRTUAL_OPENAPI_DIR = resolvePath("/virtual/openapi-output");
 // These are needed when emitting OpenAPI to disk for autorest consumption.
 const COMMON_TYPES_DIR = path.resolve(
   import.meta.dirname ?? __dirname,
-  "../../..",
+  "../..",
   "test/common-types/resource-management",
 );
 
@@ -205,7 +205,7 @@ export async function emitOpenApiToDisk(
  */
 const SUBMODULE_PLUGIN_DIR = path.resolve(
   import.meta.dirname ?? __dirname,
-  "../../..",
+  "../..",
   "extern/bicep-types-az/src/autorest.bicep",
 );
 
