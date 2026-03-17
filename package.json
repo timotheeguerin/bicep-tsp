@@ -42,6 +42,7 @@
     "build": "tsc",
     "watch": "tsc --watch",
     "test": "vitest run",
+    "update-baselines": "vitest run -u",
     "lint": "eslint src/ test/ --report-unused-disable-directives --max-warnings=0",
     "lint:fix": "eslint . --report-unused-disable-directives --fix",
     "format": "prettier .  --write",

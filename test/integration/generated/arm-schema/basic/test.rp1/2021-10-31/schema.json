@@ -1,0 +1,426 @@
+{
+  "id": "https://schema.management.azure.com/schemas/2021-10-31/Test.Rp1.json#",
+  "title": "Test.Rp1",
+  "description": "Test Rp1 Resource Types",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "resourceDefinitions": {
+    "discriminatedUnionTestType": {
+      "description": "Test.Rp1/discriminatedUnionTestType",
+      "properties": {
+        "apiVersion": {
+          "enum": [
+            "2021-10-31"
+          ],
+          "type": "string"
+        },
+        "location": {
+          "description": "The geo-location where the resource lives",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/definitions/DiscriminatedUnionTestTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Resource tags.",
+          "properties": {},
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "Test.Rp1/discriminatedUnionTestType"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "location",
+        "properties",
+        "apiVersion",
+        "type"
+      ],
+      "type": "object"
+    },
+    "testType1": {
+      "description": "Test.Rp1/testType1",
+      "properties": {
+        "apiVersion": {
+          "enum": [
+            "2021-10-31"
+          ],
+          "type": "string"
+        },
+        "location": {
+          "description": "The geo-location where the resource lives",
+          "type": "string"
+        },
+        "name": {
+          "oneOf": [
+            {
+              "pattern": "^[a-z][a-z0-9]*$",
+              "type": "string"
+            },
+            {
+              "$ref": "https://schema.management.azure.com/schemas/common/definitions.json#/definitions/expression"
+            }
+          ]
+        },
+        "properties": {
+          "$ref": "#/definitions/TestType1Properties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Resource tags.",
+          "properties": {},
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "Test.Rp1/testType1"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "location",
+        "properties",
+        "apiVersion",
+        "type"
+      ],
+      "type": "object"
+    },
+    "writeOnlyTestType": {
+      "description": "Test.Rp1/writeOnlyTestType",
+      "properties": {
+        "apiVersion": {
+          "enum": [
+            "2021-10-31"
+          ],
+          "type": "string"
+        },
+        "location": {
+          "description": "The geo-location where the resource lives",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/definitions/WriteOnlyTestTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "tags": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Resource tags.",
+          "properties": {},
+          "type": "object"
+        },
+        "type": {
+          "enum": [
+            "Test.Rp1/writeOnlyTestType"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "location",
+        "properties",
+        "apiVersion",
+        "type"
+      ],
+      "type": "object"
+    }
+  },
+  "subscription_resourceDefinitions": {
+    "subscriptionScopeType": {
+      "description": "Test.Rp1/subscriptionScopeType",
+      "properties": {
+        "apiVersion": {
+          "enum": [
+            "2021-10-31"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/definitions/SubscriptionScopeTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "type": {
+          "enum": [
+            "Test.Rp1/subscriptionScopeType"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "properties",
+        "apiVersion",
+        "type"
+      ],
+      "type": "object"
+    }
+  },
+  "tenant_resourceDefinitions": {
+    "tenantScopeType": {
+      "description": "Test.Rp1/tenantScopeType",
+      "properties": {
+        "apiVersion": {
+          "enum": [
+            "2021-10-31"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/definitions/TenantScopeTypeProperties",
+          "description": "The resource-specific properties for this resource."
+        },
+        "type": {
+          "enum": [
+            "Test.Rp1/tenantScopeType"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "properties",
+        "apiVersion",
+        "type"
+      ],
+      "type": "object"
+    }
+  },
+  "definitions": {
+    "DiscriminatedUnionTestTypeProperties": {
+      "oneOf": [
+        {
+          "properties": {
+            "bar": {
+              "type": "string"
+            },
+            "baz": {
+              "type": "string"
+            },
+            "foo": {
+              "type": "string"
+            },
+            "quux": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "inherited"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "bar": {
+              "type": "string"
+            },
+            "buzz": {
+              "type": "string"
+            },
+            "fizz": {
+              "type": "string"
+            },
+            "foo": {
+              "type": "string"
+            },
+            "pop": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "inline"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "bar": {
+              "type": "string"
+            },
+            "foo": {
+              "type": "string"
+            },
+            "fooOverride": {
+              "type": "integer"
+            },
+            "type": {
+              "enum": [
+                "override"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "type"
+          ],
+          "type": "object"
+        }
+      ],
+      "properties": {
+        "bar": {
+          "type": "string"
+        },
+        "foo": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EncryptionProperties": {
+      "properties": {
+        "keyVaultProperties": {
+          "$ref": "#/definitions/KeyVaultProperties",
+          "description": "Key vault properties."
+        },
+        "status": {
+          "description": "Indicates whether or not the encryption is enabled for container registry.",
+          "enum": [
+            "enabled",
+            "disabled"
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "KeyVaultProperties": {
+      "properties": {
+        "identity": {
+          "description": "The client ID of the identity which will be used to access key vault.",
+          "type": "string"
+        },
+        "keyIdentifier": {
+          "description": "Key vault uri to access the encryption key.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SubscriptionScopeTypeProperties": {
+      "properties": {},
+      "type": "object"
+    },
+    "TenantScopeTypeProperties": {
+      "properties": {},
+      "type": "object"
+    },
+    "TestType1Properties": {
+      "properties": {
+        "basicString": {
+          "type": "string"
+        },
+        "encryptionProperties": {
+          "$ref": "#/definitions/EncryptionProperties"
+        },
+        "password": {
+          "type": "string"
+        },
+        "skuTier": {
+          "type": "string"
+        },
+        "stringEnum": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "enum": [
+                "Foo"
+              ],
+              "type": "string"
+            },
+            {
+              "enum": [
+                "Bar"
+              ],
+              "type": "string"
+            }
+          ]
+        },
+        "uuidProperty": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "WriteOnlyTestTypeProperties": {
+      "properties": {
+        "basicString": {
+          "type": "string"
+        },
+        "encryptionProperties": {
+          "$ref": "#/definitions/EncryptionProperties"
+        },
+        "password": {
+          "type": "string"
+        },
+        "skuTier": {
+          "type": "string"
+        },
+        "stringEnum": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "enum": [
+                "Foo"
+              ],
+              "type": "string"
+            },
+            {
+              "enum": [
+                "Bar"
+              ],
+              "type": "string"
+            }
+          ]
+        },
+        "uuidProperty": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  }
+}
